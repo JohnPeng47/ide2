@@ -1,0 +1,37 @@
+/* 3D canvas stack: fills the mapping viewport above the 2D canvas, using the app's theme roles. */
+.canvas-stack { position: absolute; inset: 0; z-index: 40; background: var(--surface-app); color: var(--text-primary); font: var(--text-md)/1.45 var(--font-sans); overflow: hidden; }
+.canvas-stack-loading { background: transparent; }
+.canvas-stack-loading .canvas-stack-empty { inset: auto auto var(--space-6) var(--space-6); transform: none; background: var(--surface-panel); }
+.canvas-stack-viewer { opacity: 0; }
+.canvas-stack-scene { position: absolute; inset: 0; }
+.canvas-stack-scene canvas { display: block; touch-action: none; }
+.canvas-stack-labels { position: absolute; inset: 0; pointer-events: none; }
+.canvas-stack-label { position: absolute; left: 0; top: 0; font: 500 var(--text-sm) var(--font-sans); white-space: nowrap; color: var(--text-secondary);
+  text-shadow: 0 0 4px var(--surface-app), 0 0 8px var(--surface-app); }
+.canvas-stack-label small { margin-left: var(--space-3); color: var(--text-muted); font-weight: 400; }
+.canvas-stack-label.level { font-weight: 600; letter-spacing: .06em; color: var(--text-muted); }
+.canvas-stack-bar { position: absolute; top: var(--space-6); left: var(--space-6); right: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; pointer-events: none; }
+.canvas-stack-bar > * { pointer-events: auto; }
+.canvas-stack-bar strong { font-weight: 500; color: var(--text-secondary); }
+.canvas-stack-bar button, .canvas-stack-views button { font: 500 var(--text-sm) var(--font-sans); color: var(--text-secondary); background: var(--surface-panel);
+  border: var(--stroke-thin) solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-3) var(--space-5); cursor: pointer; }
+.canvas-stack-views { display: flex; }
+.canvas-stack-views button { border-radius: 0; margin-left: -1px; }
+.canvas-stack-views button:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); margin-left: 0; }
+.canvas-stack-views button:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.canvas-stack-bar button:hover { color: var(--text-primary); background: var(--surface-raised); }
+.canvas-stack-bar button:focus-visible { outline: var(--stroke-focus) solid var(--accent-primary); outline-offset: -2px; }
+.canvas-stack-panel { position: absolute; right: var(--space-6); top: 52px; width: min(360px, calc(100% - 24px)); display: flex; flex-direction: column; gap: var(--space-5);
+  background: var(--surface-panel); border: var(--stroke-thin) solid var(--border-subtle); border-radius: var(--radius-panel); box-shadow: var(--shadow-panel); padding: var(--space-6) var(--space-7); }
+.canvas-stack-panel b { font-weight: 600; font-size: var(--text-lg); }
+.canvas-stack-panel pre { font: var(--text-sm)/1.4 var(--font-mono); color: var(--text-secondary); margin: var(--space-2) 0 0; white-space: pre-wrap; }
+.canvas-stack-muted, .canvas-stack-hint { color: var(--text-muted); margin: 0; font-size: var(--text-sm); }
+.canvas-stack-key { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+.canvas-stack-key dd { margin: 0; }
+.canvas-stack-key .swatch { display: block; width: 16px; height: 8px; border-radius: 2px; }
+.canvas-stack-key .ramp { background: linear-gradient(90deg, var(--treemap-loc-low), var(--treemap-loc-high)); }
+.canvas-stack-key .down { background: var(--accent-primary); }
+.canvas-stack-key .side { background: var(--accent-secondary); }
+.canvas-stack-key .edge { background: var(--border-strong); height: 2px; }
+.canvas-stack-empty { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .canvas-stack-label { transition: none; } }

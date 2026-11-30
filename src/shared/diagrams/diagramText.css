@@ -1,0 +1,30 @@
+.diagram-content-node { font: inherit; letter-spacing: inherit; }
+.diagram-syntax { font: inherit; letter-spacing: inherit; }
+.syntax-type { color: var(--diagram-syntax-type); }
+.syntax-function { color: var(--diagram-syntax-function); }
+.syntax-variable { color: var(--diagram-syntax-variable); }
+.syntax-keyword { color: var(--diagram-syntax-keyword); }
+.syntax-string { color: var(--diagram-syntax-string); }
+.syntax-number { color: var(--diagram-syntax-number); }
+.syntax-reference { color: var(--diagram-syntax-reference); }
+.syntax-structure { color: var(--diagram-syntax-structure); }
+.syntax-definition { font-weight: 600; }
+.diagram-syntax.is-symbol-match { background: var(--selection-fill); box-shadow: inset 0 -1px var(--selection-border); }
+/* Foreground syntax remains independent of diff/treemap backgrounds. */
+.diagram-content-node:hover, .diagram-content-node.is-selected { outline: 1px solid var(--accent-cyan); outline-offset: 0; }
+.diagram-content-node[data-jump-focus] { outline: 1px solid var(--accent-yellow); }
+/* Jumps must read as links at rest. Color, underline and tint only: no padding or glyphs, so ASCII columns stay aligned.
+   The container-qualified selector outranks page-level button styles such as `:is(.evals-page, .evals-drawer) button`. */
+.diagram-jump-container > .diagram-jump { display: inline; border: 0; border-radius: 0; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; line-height: inherit; white-space: pre; vertical-align: baseline; cursor: pointer;
+  color: var(--accent-cyan); background: color-mix(in srgb, var(--accent-cyan) 16%, transparent);
+  text-decoration: underline 1px; text-underline-offset: 2px; }
+/* Syntax spans inside a jump take the link color instead of their token colors. */
+.diagram-jump-container > .diagram-jump .diagram-syntax { color: inherit; }
+.diagram-jump-container > .diagram-jump:hover, .diagram-jump-container > .diagram-jump:focus-visible { background: color-mix(in srgb, var(--accent-cyan) 30%, transparent); outline: 1px solid currentColor; outline-offset: 0; text-decoration-thickness: 2px; }
+
+.diagram-mapping-choices { position: fixed; z-index: 100; display: grid; max-width: 280px; max-height: 170px; overflow: auto; border: 1px solid var(--gutter); background: var(--surface-raised); padding: var(--space-2); }
+.diagram-mapping-choices button { border: 0; background: transparent; color: var(--accent-cyan); text-align: left; padding: 5px; cursor: pointer; }
+.diagram-jump-container { position: relative; }
+.diagram-jump-choices { position: absolute; z-index: 40; top: 100%; left: 0; display: flex; flex-direction: column; min-width: 220px; padding: var(--space-3); border: 1px solid var(--gutter); background: var(--surface-raised); white-space: normal; }
+.diagram-jump-choices button { font: var(--text-md) var(--font-mono); padding: var(--space-4); text-align: left; color: var(--fg); background: var(--surface-raised); border: 0; cursor: pointer; }
+.diagram-jump-choices button:hover { background: var(--surface-hover); }

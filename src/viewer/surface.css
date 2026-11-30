@@ -1,0 +1,14 @@
+#viewer:has(.surface) {height:100dvh; display:flex; flex-direction:column}
+.surface {position:relative; flex:1; min-height:0; overflow:hidden; background:#101419; touch-action:none; user-select:none; cursor:grab}
+.surface.dragging {cursor:grabbing}
+.published-world {position:absolute; inset:0 auto auto 0; transform-origin:0 0}
+.viewer-bar {display:flex; align-items:center; padding:.6rem 1rem; gap:1rem; border-bottom:1px solid #36424a}
+.viewer-bar a {white-space:nowrap} .viewer-bar h1 {flex:1; font-size:1rem; margin:0; line-height:1.3}
+.viewer-bar nav {display:flex; gap:.25rem} .viewer-bar button {background:#202b32; color:#e6edf0; border:1px solid #38464f; border-radius:4px; min-width:36px; min-height:36px; cursor:pointer}
+.published-box {position:absolute; outline:1px dotted #344249; overflow:visible; color:#dce4e9}
+.published-box pre {margin:0; color:inherit; font:14px/18px "Liberation Mono",Consolas,monospace; white-space:pre}
+.connections {position:absolute; left:0; top:0; width:1px; height:1px; overflow:visible; pointer-events:none; font:12px monospace}
+.published-box a,.jump-choices {pointer-events:auto; color:#88dbe8; text-decoration:underline; cursor:pointer}
+.published-box a span {color:inherit} .jump-choices,.jump-choices summary {display:inline}
+.jump-choices[open]>span {position:absolute; display:grid; background:#18252d; padding:8px}
+@media(max-width:600px){.viewer-bar {flex-wrap:wrap; gap:.4rem .8rem}.viewer-bar h1 {order:3; flex-basis:100%}.viewer-bar nav {margin-left:auto}}

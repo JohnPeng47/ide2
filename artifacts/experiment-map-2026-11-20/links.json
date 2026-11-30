@@ -1,0 +1,2828 @@
+{
+  "schemaVersion": 1,
+  "inspectedAt": "2026-11-20T15:53:52.437Z",
+  "sourceBaseUrl": "http://127.0.0.1:5191",
+  "scope": "58 mapped experiments, including the Ghostty expansion, planning, four-view and representation-knob lineages.",
+  "aliasPolicy": "Aliases are local to this saved map; preserve this mapping, never derive aliases from sidebar order.",
+  "statusMeaning": "Finished means a saved result, not quality or a distinct model call. Counts may include reused, deterministic, judge and superseded artifacts.",
+  "treeFile": "tree.txt",
+  "experiments": {
+    "E01": {
+      "experimentId": "bd2081d9-9fa5-4eb0-a777-cc1e9ad0a729",
+      "name": "Baseline vs weighted 3+1",
+      "revision": 1,
+      "createdAt": "2026-11-03T23:11:32.411Z",
+      "overviewUrl": "/api/mapping/evals/experiments/bd2081d9-9fa5-4eb0-a777-cc1e9ad0a729/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 4,
+        "total": 4
+      },
+      "phases": [
+        {
+          "nodeId": "phase/generate",
+          "label": "Phase 1 · Generate canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        }
+      ]
+    },
+    "E02": {
+      "experimentId": "708ed1bd-ed6e-495f-a5be-c9852343b05c",
+      "name": "Diagram style controls",
+      "revision": 3,
+      "createdAt": "2026-11-03T23:11:32.874Z",
+      "overviewUrl": "/api/mapping/evals/experiments/708ed1bd-ed6e-495f-a5be-c9852343b05c/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 9,
+        "total": 9
+      },
+      "phases": [
+        {
+          "nodeId": "phase/generate",
+          "label": "Phase 1 · Generate canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 9,
+            "total": 9
+          }
+        }
+      ]
+    },
+    "E03": {
+      "experimentId": "41f10540-6cc6-494e-b3e7-82c5429d9cc2",
+      "name": "ChangeSession - AgentChat: modify -> C1 -> C2",
+      "revision": 4,
+      "createdAt": "2026-11-03T23:19:36.046Z",
+      "overviewUrl": "/api/mapping/evals/experiments/41f10540-6cc6-494e-b3e7-82c5429d9cc2/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 3,
+        "total": 3
+      },
+      "phases": [
+        {
+          "nodeId": "phase/modify",
+          "label": "Phase 1 · Modify existing",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/c1",
+          "label": "Phase 2 · Generate C1",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/c2",
+          "label": "Phase 3 · Generate C2 cluster",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E04": {
+      "experimentId": "f1ee9846-f13d-448d-9628-99e7c3bd6d1a",
+      "name": "Diagram change strategy selection",
+      "revision": 18,
+      "createdAt": "2026-11-05T23:40:53.175Z",
+      "overviewUrl": "/api/mapping/evals/experiments/f1ee9846-f13d-448d-9628-99e7c3bd6d1a/overview",
+      "status": "failed",
+      "counts": {
+        "finished": 64,
+        "total": 70
+      },
+      "phases": [
+        {
+          "nodeId": "phase/baseline",
+          "label": "Baseline",
+          "status": "failed",
+          "counts": {
+            "finished": 19,
+            "total": 21
+          }
+        },
+        {
+          "nodeId": "phase/phase-2",
+          "label": "Phase 2 · revised strategy",
+          "status": "failed",
+          "counts": {
+            "finished": 17,
+            "total": 21
+          }
+        },
+        {
+          "nodeId": "phase/phase-3",
+          "label": "Astra high · unchanged Phase 2 prompt",
+          "status": "finished",
+          "counts": {
+            "finished": 14,
+            "total": 14
+          }
+        },
+        {
+          "nodeId": "phase/phase-4",
+          "label": "Explicit architectural fit · astra high",
+          "status": "finished",
+          "counts": {
+            "finished": 14,
+            "total": 14
+          }
+        }
+      ]
+    },
+    "E05": {
+      "experimentId": "9b91034e-e576-4fc5-baa8-d7ce47e760df",
+      "name": "Single diagram → canvas · Mapping architecture",
+      "revision": 9,
+      "createdAt": "2026-11-05T16:18:14.404Z",
+      "overviewUrl": "/api/mapping/evals/experiments/9b91034e-e576-4fc5-baa8-d7ce47e760df/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 3,
+        "total": 3
+      },
+      "phases": [
+        {
+          "nodeId": "phase/split",
+          "label": "Phase 1 · Generate canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        }
+      ]
+    },
+    "E06": {
+      "experimentId": "2c9f0ce0-2b7e-42cb-aa4d-a2302f13fd08",
+      "name": "Shopify - central diagrams to full canvases",
+      "revision": 13,
+      "createdAt": "2026-11-07T18:57:25.137Z",
+      "overviewUrl": "/api/mapping/evals/experiments/2c9f0ce0-2b7e-42cb-aa4d-a2302f13fd08/overview",
+      "status": "failed",
+      "counts": {
+        "finished": 12,
+        "total": 16
+      },
+      "phases": [
+        {
+          "nodeId": "phase/phase-1",
+          "label": "Independent canvas generation",
+          "status": "failed",
+          "counts": {
+            "finished": 9,
+            "total": 10
+          }
+        },
+        {
+          "nodeId": "phase/phase-2",
+          "label": "Inter-canvas navigation",
+          "status": "failed",
+          "counts": {
+            "finished": 3,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E07": {
+      "experimentId": "f46ef917-eea6-4fdd-8354-13935e343c00",
+      "name": "History · standard",
+      "revision": 11,
+      "createdAt": "2026-11-10T21:13:09.183Z",
+      "overviewUrl": "/api/mapping/evals/experiments/f46ef917-eea6-4fdd-8354-13935e343c00/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 12,
+        "total": 12
+      },
+      "phases": [
+        {
+          "nodeId": "phase/phase-1",
+          "label": "Phase 1 · Plan",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/phase-2",
+          "label": "Phase 2 · Execute",
+          "status": "finished",
+          "counts": {
+            "finished": 11,
+            "total": 11
+          }
+        }
+      ]
+    },
+    "E08": {
+      "experimentId": "0f5f8e4e-226e-481c-9c77-9190762aebcb",
+      "name": "History · structure first",
+      "revision": 11,
+      "createdAt": "2026-11-10T21:13:08.842Z",
+      "overviewUrl": "/api/mapping/evals/experiments/0f5f8e4e-226e-481c-9c77-9190762aebcb/overview",
+      "status": "failed",
+      "counts": {
+        "finished": 21,
+        "total": 23
+      },
+      "phases": [
+        {
+          "nodeId": "phase/phase-1",
+          "label": "Phase 1 · Plan",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/phase-2",
+          "label": "Phase 2 · Execute",
+          "status": "failed",
+          "counts": {
+            "finished": 9,
+            "total": 11
+          }
+        }
+      ]
+    },
+    "E09": {
+      "experimentId": "1bccd8d6-7f5e-47f7-bd42-3b8a39c347b3",
+      "name": "Codebase canvas discovery",
+      "revision": 653,
+      "createdAt": "2026-11-11T06:10:35.077Z",
+      "overviewUrl": "/api/mapping/evals/experiments/1bccd8d6-7f5e-47f7-bd42-3b8a39c347b3/overview",
+      "status": "cancelled",
+      "counts": {
+        "finished": 211,
+        "total": 219
+      },
+      "phases": [
+        {
+          "nodeId": "phase/phase-1",
+          "label": "Phase 1 · Identify epicenters",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/phase-2",
+          "label": "Phase 2 · Generate trees",
+          "status": "finished",
+          "counts": {
+            "finished": 78,
+            "total": 78
+          }
+        },
+        {
+          "nodeId": "phase/phase-3",
+          "label": "Phase 3 · Expand canvases",
+          "status": "finished",
+          "counts": {
+            "finished": 78,
+            "total": 78
+          }
+        },
+        {
+          "nodeId": "phase/phase-4",
+          "label": "Phase 4 · Judge and improve",
+          "status": "cancelled",
+          "counts": {
+            "finished": 40,
+            "total": 44
+          }
+        },
+        {
+          "nodeId": "phase/superseded-attempts",
+          "label": "Superseded attempts",
+          "status": "cancelled",
+          "counts": {
+            "finished": 11,
+            "total": 15
+          }
+        }
+      ]
+    },
+    "E10": {
+      "experimentId": "494ea720-15c0-41c6-ba56-bf727967c8ff",
+      "name": "C1 · Prompt style study",
+      "revision": 7,
+      "createdAt": "2026-11-13T23:34:22.526Z",
+      "overviewUrl": "/api/mapping/evals/experiments/494ea720-15c0-41c6-ba56-bf727967c8ff/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 13,
+        "total": 13
+      },
+      "phases": [
+        {
+          "nodeId": "phase/prompt-trial",
+          "label": "Phase 1 · Initial prompt study",
+          "status": "finished",
+          "counts": {
+            "finished": 9,
+            "total": 9
+          }
+        },
+        {
+          "nodeId": "phase/fewshot-trial",
+          "label": "Phase 2 · Two larger examples",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        }
+      ]
+    },
+    "E11": {
+      "experimentId": "1f091ac8-ec2e-4787-ad26-c1c96226a923",
+      "name": "Core component discovery",
+      "revision": 1,
+      "createdAt": "2026-11-14T04:28:26.324Z",
+      "overviewUrl": "/api/mapping/evals/experiments/1f091ac8-ec2e-4787-ad26-c1c96226a923/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 1,
+        "total": 1
+      },
+      "phases": [
+        {
+          "nodeId": "phase/baseline",
+          "label": "Generate baseline",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E12": {
+      "experimentId": "08ccc7fa-8ea6-4cfa-b0b7-8819b7fcbf35",
+      "name": "Core component discovery",
+      "revision": 35,
+      "createdAt": "2026-11-14T16:57:54.270Z",
+      "overviewUrl": "/api/mapping/evals/experiments/08ccc7fa-8ea6-4cfa-b0b7-8819b7fcbf35/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 24,
+        "total": 24
+      },
+      "phases": [
+        {
+          "nodeId": "phase/mapping",
+          "label": "Phase 1 · Baseline",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/pi",
+          "label": "Phase 2 · Repository discovery",
+          "status": "finished",
+          "counts": {
+            "finished": 20,
+            "total": 20
+          }
+        }
+      ]
+    },
+    "E13": {
+      "experimentId": "ec6457e2-7b98-4f0a-847e-c0adba745c83",
+      "name": "Tree similarity judge",
+      "revision": 2,
+      "createdAt": "2026-11-16T19:25:42.050Z",
+      "overviewUrl": "/api/mapping/evals/experiments/ec6457e2-7b98-4f0a-847e-c0adba745c83/overview",
+      "status": "failed",
+      "counts": {
+        "finished": 40,
+        "total": 52
+      },
+      "phases": [
+        {
+          "nodeId": "phase/judge",
+          "label": "Judge pairs",
+          "status": "failed",
+          "counts": {
+            "finished": 40,
+            "total": 52
+          }
+        }
+      ]
+    },
+    "E14": {
+      "experimentId": "7821c7da-cfcd-446d-8d7f-43b26df049fe",
+      "name": "Core component → canvas",
+      "revision": 12,
+      "createdAt": "2026-11-17T18:00:00.651Z",
+      "overviewUrl": "/api/mapping/evals/experiments/7821c7da-cfcd-446d-8d7f-43b26df049fe/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 30,
+        "total": 30
+      },
+      "phases": [
+        {
+          "nodeId": "phase/canvas",
+          "label": "Phase 1 · Core diagram → canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/expand",
+          "label": "Phase 2 · Expand canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/expand-again",
+          "label": "Phase 3 · Second expansion",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E15": {
+      "experimentId": "b8ad87a7-698a-45e9-9cc0-b640ede5efa6",
+      "name": "Source mapping · Effort comparison",
+      "revision": 6,
+      "createdAt": "2026-11-17T20:20:16.887Z",
+      "overviewUrl": "/api/mapping/evals/experiments/b8ad87a7-698a-45e9-9cc0-b640ede5efa6/overview",
+      "status": "failed",
+      "counts": {
+        "finished": 75,
+        "total": 79
+      },
+      "phases": [
+        {
+          "nodeId": "phase/baseline-v1",
+          "label": "Initial trials",
+          "status": "failed",
+          "counts": {
+            "finished": 3,
+            "total": 7
+          }
+        },
+        {
+          "nodeId": "phase/core",
+          "label": "Core diagrams · v2",
+          "status": "finished",
+          "counts": {
+            "finished": 36,
+            "total": 36
+          }
+        },
+        {
+          "nodeId": "phase/canvas",
+          "label": "Full canvases · v2",
+          "status": "finished",
+          "counts": {
+            "finished": 36,
+            "total": 36
+          }
+        }
+      ]
+    },
+    "E16": {
+      "experimentId": "d6db3d5a-0042-4bc3-b633-c1ffc3027efd",
+      "name": "Breadth-first core to canvas",
+      "revision": 12,
+      "createdAt": "2026-11-18T17:16:46.919Z",
+      "overviewUrl": "/api/mapping/evals/experiments/d6db3d5a-0042-4bc3-b633-c1ffc3027efd/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 40,
+        "total": 40
+      },
+      "phases": [
+        {
+          "nodeId": "phase/core",
+          "label": "Core discovery",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/p1",
+          "label": "P1 · Generate canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/p2",
+          "label": "P2 · Expand canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/p3",
+          "label": "P3 · Second expansion",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        }
+      ]
+    },
+    "E17": {
+      "experimentId": "f579350b-0a1a-5ddb-8c2c-e0ea72e2335e",
+      "name": "Core diagram few-shot permutations",
+      "revision": 1,
+      "createdAt": "2026-11-18T16:51:13.798Z",
+      "overviewUrl": "/api/mapping/evals/experiments/f579350b-0a1a-5ddb-8c2c-e0ea72e2335e/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 6,
+        "total": 6
+      },
+      "phases": [
+        {
+          "nodeId": "phase/baseline",
+          "label": "E12 baseline",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E18": {
+      "experimentId": "044f0072-fded-4c61-b694-2a75fd2433ca",
+      "name": "3+1 Model Core Component",
+      "revision": 10,
+      "createdAt": "2026-11-19T15:25:34.907Z",
+      "overviewUrl": "/api/mapping/evals/experiments/044f0072-fded-4c61-b694-2a75fd2433ca/overview",
+      "status": "failed",
+      "counts": {
+        "finished": 28,
+        "total": 31
+      },
+      "phases": [
+        {
+          "nodeId": "phase/core",
+          "label": "Core views",
+          "status": "failed",
+          "counts": {
+            "finished": 15,
+            "total": 16
+          }
+        },
+        {
+          "nodeId": "phase/expand",
+          "label": "Expand canvas",
+          "status": "failed",
+          "counts": {
+            "finished": 7,
+            "total": 8
+          }
+        },
+        {
+          "nodeId": "phase/expand2",
+          "label": "Second expansion",
+          "status": "failed",
+          "counts": {
+            "finished": 6,
+            "total": 7
+          }
+        }
+      ]
+    },
+    "E19": {
+      "experimentId": "62f5c79a-07c0-5e5e-acbb-d41ee64acdda",
+      "name": "Claude critique benchmark",
+      "revision": 5,
+      "createdAt": "2026-11-20T15:49:15.450Z",
+      "overviewUrl": "/api/mapping/evals/experiments/62f5c79a-07c0-5e5e-acbb-d41ee64acdda/overview",
+      "status": "planned",
+      "counts": {
+        "finished": 0,
+        "total": 0
+      },
+      "phases": [
+        {
+          "nodeId": "phase/critique",
+          "label": "Phase 1 · Evaluate the supplied outputs",
+          "status": "planned",
+          "counts": {
+            "finished": 0,
+            "total": 0
+          }
+        }
+      ]
+    },
+    "E20": {
+      "experimentId": "58c7e7b1-7e83-4507-aef2-a16b8ad6c8ed",
+      "name": "Recombine 3+1 trees",
+      "revision": 4,
+      "createdAt": "2026-11-20T22:11:50.562Z",
+      "overviewUrl": "/api/mapping/evals/experiments/58c7e7b1-7e83-4507-aef2-a16b8ad6c8ed/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 1,
+        "total": 2
+      },
+      "phases": [
+        {
+          "nodeId": "phase/recombine",
+          "label": "Recombine into HierGraph",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 2
+          }
+        }
+      ]
+    },
+    "E21": {
+      "experimentId": "fa78995f-d25a-40bf-8972-9b6855349e5f",
+      "name": "HierGraph spread plan",
+      "revision": 6,
+      "createdAt": "2026-11-21T20:32:22.734Z",
+      "overviewUrl": "/api/mapping/evals/experiments/fa78995f-d25a-40bf-8972-9b6855349e5f/overview",
+      "status": "generating",
+      "counts": {
+        "finished": 8,
+        "total": 11
+      },
+      "phases": [
+        {
+          "nodeId": "phase/plan",
+          "label": "Spread plan",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/build",
+          "label": "Build canvases",
+          "status": "generating",
+          "counts": {
+            "finished": 3,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E22": {
+      "experimentId": "6fea9d8e-b5eb-40a0-8546-99dc8dfb7f75",
+      "name": "Ghostty · Direct canvas",
+      "revision": 3,
+      "createdAt": "2026-11-23T05:01:04.797Z",
+      "overviewUrl": "/api/mapping/evals/experiments/6fea9d8e-b5eb-40a0-8546-99dc8dfb7f75/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 3
+      },
+      "phases": [
+        {
+          "label": "Generate canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 3
+          },
+          "nodeId": "phase/direct"
+        }
+      ]
+    },
+    "E23": {
+      "experimentId": "a17f12e3-8b9e-4a95-964f-da674c41d0e3",
+      "name": "Ghostty · Recursive expansion",
+      "revision": 3,
+      "createdAt": "2026-11-23T05:01:05.631Z",
+      "overviewUrl": "/api/mapping/evals/experiments/a17f12e3-8b9e-4a95-964f-da674c41d0e3/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 3
+      },
+      "phases": [
+        {
+          "label": "Expand canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 3
+          },
+          "nodeId": "phase/recursive"
+        }
+      ]
+    },
+    "E24": {
+      "experimentId": "209b9fb7-3d7c-4f34-94dc-788c55833aa3",
+      "name": "Ghostty · Seeded spread plan",
+      "revision": 2,
+      "createdAt": "2026-11-23T05:01:06.546Z",
+      "overviewUrl": "/api/mapping/evals/experiments/209b9fb7-3d7c-4f34-94dc-788c55833aa3/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 9
+      },
+      "phases": [
+        {
+          "label": "Generate five plans",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 5
+          },
+          "nodeId": "phase/plan"
+        },
+        {
+          "label": "Aggregate one plan",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 1
+          },
+          "nodeId": "phase/aggregate"
+        },
+        {
+          "label": "Build linked canvases",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 3
+          },
+          "nodeId": "phase/build"
+        }
+      ]
+    },
+    "E25": {
+      "experimentId": "87b5ec20-de63-4293-b286-7a63da73a960",
+      "name": "Ghostty · Repository-only spread plan",
+      "revision": 2,
+      "createdAt": "2026-11-23T05:10:03.245Z",
+      "overviewUrl": "/api/mapping/evals/experiments/87b5ec20-de63-4293-b286-7a63da73a960/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 6
+      },
+      "phases": [
+        {
+          "label": "Generate five plans",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 5
+          },
+          "nodeId": "phase/plan"
+        },
+        {
+          "label": "Aggregate one plan",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 1
+          },
+          "nodeId": "phase/aggregate"
+        }
+      ]
+    },
+    "E26": {
+      "experimentId": "1c5a6fd9-ccf5-420c-acf6-b9a7a580702c",
+      "name": "Ghostty · Guidance plans · seeded",
+      "revision": 1,
+      "createdAt": "2026-11-23T19:59:57.691Z",
+      "overviewUrl": "/api/mapping/evals/experiments/1c5a6fd9-ccf5-420c-acf6-b9a7a580702c/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 17
+      },
+      "phases": [
+        {
+          "label": "Generate five plans",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 5
+          },
+          "nodeId": "phase/plan"
+        },
+        {
+          "label": "Aggregate by length",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 6
+          },
+          "nodeId": "phase/aggregate"
+        },
+        {
+          "label": "Build linked canvases",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 6
+          },
+          "nodeId": "phase/build"
+        }
+      ]
+    },
+    "E27": {
+      "experimentId": "06cc8eb8-2563-432b-8f3d-79614d30fed1",
+      "name": "Ghostty · Guidance plans · repository",
+      "revision": 1,
+      "createdAt": "2026-11-23T19:59:58.242Z",
+      "overviewUrl": "/api/mapping/evals/experiments/06cc8eb8-2563-432b-8f3d-79614d30fed1/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 17
+      },
+      "phases": [
+        {
+          "label": "Generate five plans",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 5
+          },
+          "nodeId": "phase/plan"
+        },
+        {
+          "label": "Aggregate by length",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 6
+          },
+          "nodeId": "phase/aggregate"
+        },
+        {
+          "label": "Build linked canvases",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 6
+          },
+          "nodeId": "phase/build"
+        }
+      ]
+    },
+    "E28": {
+      "experimentId": "df586c23-02a4-4c80-9b82-cf97c5473fad",
+      "name": "Ghostty · Recursive steps 3–4",
+      "revision": 1,
+      "createdAt": "2026-11-23T20:16:33.789Z",
+      "overviewUrl": "/api/mapping/evals/experiments/df586c23-02a4-4c80-9b82-cf97c5473fad/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 2
+      },
+      "phases": [
+        {
+          "label": "Step 3 · Expand canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 1
+          },
+          "nodeId": "phase/step-3"
+        },
+        {
+          "label": "Step 4 · Expand canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 1
+          },
+          "nodeId": "phase/step-4"
+        }
+      ]
+    },
+    "E29": {
+      "experimentId": "a9d44e65-09cc-40a6-b218-4c56209ce3ee",
+      "name": "Ghostty · Target-style expansion",
+      "revision": 1,
+      "createdAt": "2026-11-24T01:03:02.086Z",
+      "overviewUrl": "/api/mapping/evals/experiments/a9d44e65-09cc-40a6-b218-4c56209ce3ee/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 8
+      },
+      "phases": [
+        {
+          "label": "From step 1 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-1"
+        },
+        {
+          "label": "From step 2 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-2"
+        },
+        {
+          "label": "From step 3 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-3"
+        },
+        {
+          "label": "From step 4 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-4"
+        }
+      ]
+    },
+    "E30": {
+      "experimentId": "ca0ceb9c-5955-4688-86be-70c75120435f",
+      "name": "Ghostty · Projection of A",
+      "revision": 1,
+      "createdAt": "2026-11-24T02:45:41.292Z",
+      "overviewUrl": "/api/mapping/evals/experiments/ca0ceb9c-5955-4688-86be-70c75120435f/overview",
+      "status": "queued",
+      "counts": {
+        "finished": 0,
+        "total": 8
+      },
+      "phases": [
+        {
+          "label": "From step 1 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-1"
+        },
+        {
+          "label": "From step 2 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-2"
+        },
+        {
+          "label": "From step 3 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-3"
+        },
+        {
+          "label": "From step 4 canvas",
+          "status": "queued",
+          "counts": {
+            "finished": 0,
+            "total": 2
+          },
+          "nodeId": "phase/step-4"
+        }
+      ]
+    },
+    "E31": {
+      "experimentId": "37c0f4da-8512-4a41-b076-3e38814e397a",
+      "name": "Ghostty · Candidate A selection",
+      "revision": 6,
+      "createdAt": "2026-11-24T05:45:13.000Z",
+      "overviewUrl": "/api/mapping/evals/experiments/37c0f4da-8512-4a41-b076-3e38814e397a/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 67,
+        "total": 67
+      },
+      "phases": [
+        {
+          "label": "Discover the breadth-first core tree",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          },
+          "nodeId": "phase/repo-core"
+        },
+        {
+          "label": "Build the first canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          },
+          "nodeId": "phase/repo-c1"
+        },
+        {
+          "label": "Expand canvas to step 2",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          },
+          "nodeId": "phase/repo-c2"
+        },
+        {
+          "label": "Expand canvas to step 3",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          },
+          "nodeId": "phase/repo-c3"
+        },
+        {
+          "label": "Expand canvas to step 4",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          },
+          "nodeId": "phase/repo-c4"
+        },
+        {
+          "label": "Phase 1 · Select A's",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          },
+          "nodeId": "phase/select"
+        },
+        {
+          "label": "Phase 2 · Focus variants",
+          "status": "finished",
+          "counts": {
+            "finished": 24,
+            "total": 24
+          },
+          "nodeId": "phase/focus"
+        },
+        {
+          "label": "Phase 3 · Project A into B",
+          "status": "finished",
+          "counts": {
+            "finished": 18,
+            "total": 18
+          },
+          "nodeId": "phase/project"
+        },
+        {
+          "label": "Phase 4 · Project all six candidates",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          },
+          "nodeId": "phase/project-o3"
+        },
+        {
+          "label": "Judge the candidate shortlist",
+          "status": "planned",
+          "counts": {
+            "finished": 0,
+            "total": 0
+          },
+          "nodeId": "phase/repo-judge"
+        },
+        {
+          "label": "Project the judged candidates",
+          "status": "planned",
+          "counts": {
+            "finished": 0,
+            "total": 0
+          },
+          "nodeId": "phase/repo-project"
+        }
+      ]
+    },
+    "E32": {
+      "experimentId": "f8b3a431-ff39-4beb-9df7-d7e5911f01fc",
+      "name": "Ghostty · projection_def attestation",
+      "revision": 12,
+      "createdAt": "2026-11-24T22:45:34.004Z",
+      "overviewUrl": "/api/mapping/evals/experiments/f8b3a431-ff39-4beb-9df7-d7e5911f01fc/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 10,
+        "total": 10
+      },
+      "phases": [
+        {
+          "nodeId": "phase/project-v3",
+          "label": "Project five A's with projection_def (v3)",
+          "status": "finished",
+          "counts": {
+            "finished": 10,
+            "total": 10
+          }
+        }
+      ]
+    },
+    "E33": {
+      "experimentId": "fde2e2fe-8dad-427c-9490-e47a7cf388b0",
+      "name": "Ghostty · Vertical projection candidates",
+      "revision": 4,
+      "createdAt": "2026-11-25T00:06:09.964Z",
+      "overviewUrl": "/api/mapping/evals/experiments/fde2e2fe-8dad-427c-9490-e47a7cf388b0/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 12,
+        "total": 12
+      },
+      "phases": [
+        {
+          "nodeId": "phase/candidates",
+          "label": "Phase 1 · Vertical projection candidates",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/layer",
+          "label": "Phase 2 · One projection layer",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/linked-projections",
+          "label": "Phase 3 · Build linked projections",
+          "status": "finished",
+          "counts": {
+            "finished": 2,
+            "total": 2
+          }
+        }
+      ]
+    },
+    "E34": {
+      "experimentId": "6823fba8-7b0e-420f-b969-617e3db600b9",
+      "name": "Ghostty · Repository to linked resize",
+      "revision": 42,
+      "createdAt": "2026-11-25T04:42:18.550Z",
+      "overviewUrl": "/api/mapping/evals/experiments/6823fba8-7b0e-420f-b969-617e3db600b9/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 73,
+        "total": 73
+      },
+      "phases": [
+        {
+          "nodeId": "phase/core",
+          "label": "Create the core component diagram",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/seed",
+          "label": "Build the seed canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/focus",
+          "label": "Nominate projection candidates",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/descendants",
+          "label": "Build six descendant canvases",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/evidence",
+          "label": "Identify resize and reflow",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/layer",
+          "label": "Choose a projection layer",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/emulator",
+          "label": "Project emulator storage",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/result",
+          "label": "Link geometry to storage",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-core",
+          "label": "Fresh · Core component diagram",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-seed",
+          "label": "Fresh · Seed canvas",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-focus",
+          "label": "Fresh · Candidate nominations",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-shortlist",
+          "label": "Fresh · Judge six descendants",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-descendants",
+          "label": "Fresh · Descendant canvases",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-evidence",
+          "label": "Fresh · Vertical candidates",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-priority",
+          "label": "Fresh · Judge resize focus",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-layers",
+          "label": "Fresh · Layer proposals",
+          "status": "finished",
+          "counts": {
+            "finished": 5,
+            "total": 5
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-pair",
+          "label": "Fresh · Judge neighboring scopes",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-emulator",
+          "label": "Fresh · Emulator projection",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/resize-01-result",
+          "label": "Fresh · Linked resize stack",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E35": {
+      "experimentId": "a036292c-e1e6-5e18-8f21-2b52758c02cd",
+      "name": "Knob K4 · Focus lens steering & pool-size ablation",
+      "revision": 22,
+      "createdAt": "2026-11-25T07:18:17.006Z",
+      "overviewUrl": "/api/mapping/evals/experiments/a036292c-e1e6-5e18-8f21-2b52758c02cd/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 19,
+        "total": 19
+      },
+      "phases": [
+        {
+          "nodeId": "phase/unified",
+          "label": "Unified modern nomination (n=4)",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/shortlists",
+          "label": "Claude Opus shortlist ablations",
+          "status": "finished",
+          "counts": {
+            "finished": 7,
+            "total": 7
+          }
+        },
+        {
+          "nodeId": "phase/compare",
+          "label": "Blind shortlist suite comparisons",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        }
+      ]
+    },
+    "E36": {
+      "experimentId": "a8cd0b39-08b4-5f40-8149-3b29aa30c29c",
+      "name": "Knob K6+K8 · Single-axis purity & substring anchors",
+      "revision": 20,
+      "createdAt": "2026-11-25T07:16:35.484Z",
+      "overviewUrl": "/api/mapping/evals/experiments/a8cd0b39-08b4-5f40-8149-3b29aa30c29c/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 16,
+        "total": 16
+      },
+      "phases": [
+        {
+          "nodeId": "phase/generate",
+          "label": "Generate single-axis projections",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind Claude Opus pairwise judge",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        }
+      ]
+    },
+    "E37": {
+      "experimentId": "f7698149-cf84-5317-850b-7c76e6708954",
+      "name": "Knob K-Route · Short connector diagrams (<=10L) & clean edge routing",
+      "revision": 32,
+      "createdAt": "2026-11-25T07:16:17.263Z",
+      "overviewUrl": "/api/mapping/evals/experiments/f7698149-cf84-5317-850b-7c76e6708954/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 28,
+        "total": 28
+      },
+      "phases": [
+        {
+          "nodeId": "phase/connector-llm",
+          "label": "Arm A · Short connectors + LLM planar routing",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        },
+        {
+          "nodeId": "phase/connector-opt",
+          "label": "Arm B · Deterministic planar layout polish",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind Claude Opus routing & readability judge",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        }
+      ]
+    },
+    "E38": {
+      "experimentId": "e4e3fbf4-8899-506e-8090-0a507b599fa4",
+      "name": "Knob K2+K5 · Domain-agnostic gap-to-layer & user-question steering",
+      "revision": 21,
+      "createdAt": "2026-11-25T07:24:30.843Z",
+      "overviewUrl": "/api/mapping/evals/experiments/e4e3fbf4-8899-506e-8090-0a507b599fa4/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 18,
+        "total": 18
+      },
+      "phases": [
+        {
+          "nodeId": "phase/evidence",
+          "label": "Domain-agnostic gap reviews (n=3)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/priority",
+          "label": "Claude Opus gap synthesis",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/direct-layer",
+          "label": "Arm A · Direct layer-only (n=3)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/seq-layer",
+          "label": "Arm B · Sequential evidence->layer (n=3)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/steered-layer",
+          "label": "Arm C · User-question steered layer (n=2)",
+          "status": "finished",
+          "counts": {
+            "finished": 2,
+            "total": 2
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind Claude Opus layer evaluation",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E39": {
+      "experimentId": "ba3c2a3d-8966-54df-8c5f-6441bbac3945",
+      "name": "Knob K3 · Horizontal neighbor coupling (independent vs context-aware)",
+      "revision": 15,
+      "createdAt": "2026-11-25T07:33:43.753Z",
+      "overviewUrl": "/api/mapping/evals/experiments/ba3c2a3d-8966-54df-8c5f-6441bbac3945/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 12,
+        "total": 12
+      },
+      "phases": [
+        {
+          "nodeId": "phase/independent",
+          "label": "Arm A · Independent blind Neighbor 2 (n=3)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/coupled",
+          "label": "Arm B · Context-aware coupled Neighbor 2 (n=3)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind Claude Opus horizontal coupling judge",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E40": {
+      "experimentId": "3b8bb946-141b-5d67-8938-426bd9287ae8",
+      "name": "Calibration M2 · Cross-model judge agreement (Claude Opus vs Claude Sonnet vs Astra)",
+      "revision": 21,
+      "createdAt": "2026-11-25T07:40:47.212Z",
+      "overviewUrl": "/api/mapping/evals/experiments/3b8bb946-141b-5d67-8938-426bd9287ae8/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 18,
+        "total": 18
+      },
+      "phases": [
+        {
+          "nodeId": "phase/claude-opus",
+          "label": "Judge 1 · Claude Opus",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/claude-sonnet",
+          "label": "Judge 2 · Claude Sonnet",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/gpt-6-astra",
+          "label": "Judge 3 · Astra/high (self-judge check)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E41": {
+      "experimentId": "b61b75f8-2eca-50df-8a68-bdb6ca7bdb40",
+      "name": "Knob K1 · Seed depth sweep (canvas 2 vs canvas 3 vs canvas 4)",
+      "revision": 19,
+      "createdAt": "2026-11-25T07:32:59.734Z",
+      "overviewUrl": "/api/mapping/evals/experiments/b61b75f8-2eca-50df-8a68-bdb6ca7bdb40/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 16,
+        "total": 16
+      },
+      "phases": [
+        {
+          "nodeId": "phase/nominate",
+          "label": "Nominate top scopes at c2 / c3 / c4",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/project",
+          "label": "Project rank-1 scope from c2 / c3 / c4",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way Claude Opus depth judge",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        }
+      ]
+    },
+    "E42": {
+      "experimentId": "d9ee76aa-faf3-539a-8358-186104a3e8ae",
+      "name": "Knob K-Route2 · Connector & edge-routing topology comparison",
+      "revision": 27,
+      "createdAt": "2026-11-25T07:34:21.581Z",
+      "overviewUrl": "/api/mapping/evals/experiments/d9ee76aa-faf3-539a-8358-186104a3e8ae/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 24,
+        "total": 24
+      },
+      "phases": [
+        {
+          "nodeId": "phase/strict-star",
+          "label": "Mode 1 · Strict Star (<=8L, 0 cross-edges)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/multi-router",
+          "label": "Mode 2 · 2-Tier Multi-Router (<=8L routers)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/local-handoffs",
+          "label": "Mode 3 · Short Router + Local Handoffs",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way Claude Opus topology judge",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E43": {
+      "experimentId": "d23dfd0c-0990-5257-8892-09e835fd99b9",
+      "name": "Knob K7b · Monotonic granularity sweep (compact / standard / deep)",
+      "revision": 27,
+      "createdAt": "2026-11-25T07:30:51.653Z",
+      "overviewUrl": "/api/mapping/evals/experiments/d23dfd0c-0990-5257-8892-09e835fd99b9/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 24,
+        "total": 24
+      },
+      "phases": [
+        {
+          "nodeId": "phase/compact",
+          "label": "Pole 1 · Compact overview",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/standard",
+          "label": "Pole 2 · Standard balanced",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/deep",
+          "label": "Pole 3 · Deep implementation",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way dual-persona Claude Opus judge",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E44": {
+      "experimentId": "1af87612-cbbb-5488-88f2-d861d81818f4",
+      "name": "Knob K10 · 3+1 axis emphasis steering (ownership vs balanced vs call)",
+      "revision": 27,
+      "createdAt": "2026-11-25T07:40:50.189Z",
+      "overviewUrl": "/api/mapping/evals/experiments/1af87612-cbbb-5488-88f2-d861d81818f4/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 24,
+        "total": 24
+      },
+      "phases": [
+        {
+          "nodeId": "phase/ownership-heavy",
+          "label": "Pole 1 · Ownership-first (70/30)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/balanced",
+          "label": "Pole 2 · Balanced (50/50)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/call-heavy",
+          "label": "Pole 3 · Call-flow-first (30/70)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way Claude Opus task-fit judge",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E45": {
+      "experimentId": "8d23c711-0bca-5de9-80ad-9d45d0445414",
+      "name": "Knob K-SeedRoute · Clean <=10L connector root seed vs legacy 4-pass seed",
+      "revision": 18,
+      "createdAt": "2026-11-25T07:57:15.505Z",
+      "overviewUrl": "/api/mapping/evals/experiments/8d23c711-0bca-5de9-80ad-9d45d0445414/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 15,
+        "total": 15
+      },
+      "phases": [
+        {
+          "nodeId": "phase/generate",
+          "label": "1-pass clean connector root seeds (n=3)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind pairwise judge vs legacy c3 & c4",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        }
+      ]
+    },
+    "E46": {
+      "experimentId": "923568ee-cabb-5407-845f-156166030146",
+      "name": "Knob K7a · Separate side-annotations (bare vs inline vs 2-pass gloss)",
+      "revision": 51,
+      "createdAt": "2026-11-25T07:32:20.105Z",
+      "overviewUrl": "/api/mapping/evals/experiments/923568ee-cabb-5407-845f-156166030146/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 33,
+        "total": 33
+      },
+      "phases": [
+        {
+          "nodeId": "phase/bare",
+          "label": "Arm A · Bare code-only trees",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/inline",
+          "label": "Arm B · Single-pass inline glosses",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/two-pass",
+          "label": "Arm C · Dedicated Pass-2 glossing",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind Claude Opus annotation judge",
+          "status": "finished",
+          "counts": {
+            "finished": 15,
+            "total": 15
+          }
+        }
+      ]
+    },
+    "E47": {
+      "experimentId": "015506ab-f808-5d97-84e6-a0801f179a21",
+      "name": "Knob K12 · Invariant footer style (none vs prose vs structured Owns/Sync/Never)",
+      "revision": 27,
+      "createdAt": "2026-11-25T07:58:09.946Z",
+      "overviewUrl": "/api/mapping/evals/experiments/015506ab-f808-5d97-84e6-a0801f179a21/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 24,
+        "total": 24
+      },
+      "phases": [
+        {
+          "nodeId": "phase/no-footer",
+          "label": "Mode 1 · Source only (no invariant prose)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/prose-invariants",
+          "label": "Mode 2 · Prose invariants (1-3 sentences)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/structured-contracts",
+          "label": "Mode 3 · Structured Owns/Sync/Never contracts",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way independent judge",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E48": {
+      "experimentId": "12206b9e-cd2b-5e7a-82f1-aee9696b6a74",
+      "name": "Knob K9 · Cross-repository generalization (Pi & OpenCode)",
+      "revision": 53,
+      "createdAt": "2026-11-25T07:42:01.649Z",
+      "overviewUrl": "/api/mapping/evals/experiments/12206b9e-cd2b-5e7a-82f1-aee9696b6a74/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 38,
+        "total": 38
+      },
+      "phases": [
+        {
+          "nodeId": "phase/nominate",
+          "label": "Nominate scopes on Pi & OpenCode (3 lenses x 2)",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/shortlist",
+          "label": "Claude Opus 3-scope shortlists",
+          "status": "finished",
+          "counts": {
+            "finished": 2,
+            "total": 2
+          }
+        },
+        {
+          "nodeId": "phase/best-knob",
+          "label": "Best-knob projections (Pi & OpenCode)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/baseline",
+          "label": "Baseline projections (Pi & OpenCode)",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind Claude Opus cross-repo judge",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        }
+      ]
+    },
+    "E49": {
+      "experimentId": "31936441-843e-5185-8646-c6389deb16db",
+      "name": "Knob K11 · Cross-canvas jump density (sparse vs moderate vs dense) on 3-level linked stack",
+      "revision": 19,
+      "createdAt": "2026-11-25T08:24:31.905Z",
+      "overviewUrl": "/api/mapping/evals/experiments/31936441-843e-5185-8646-c6389deb16db/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 16,
+        "total": 16
+      },
+      "phases": [
+        {
+          "nodeId": "phase/sparse",
+          "label": "Sparse doorways (4-6 jumps)",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/moderate",
+          "label": "Moderate doorways (10-14 jumps)",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/dense",
+          "label": "Dense hyperlinks (18-26 jumps)",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way jump density judge",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        }
+      ]
+    },
+    "E50": {
+      "experimentId": "b2d61a74-4f6a-5db3-83ac-ee3f7e4d8d59",
+      "name": "Knob K-Route3 · Multi-router branching (2 vs 3 sub-routers) & edge-label verbosity",
+      "revision": 27,
+      "createdAt": "2026-11-25T08:19:18.335Z",
+      "overviewUrl": "/api/mapping/evals/experiments/b2d61a74-4f6a-5db3-83ac-ee3f7e4d8d59/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 24,
+        "total": 24
+      },
+      "phases": [
+        {
+          "nodeId": "phase/terse-2sub",
+          "label": "Arm 1 · 2-Subrouter + Terse Labels",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/semantic-2sub",
+          "label": "Arm 2 · 2-Subrouter + Semantic Labels",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/terse-3sub",
+          "label": "Arm 3 · 3-Subrouter ([M]+[O]+[C]) + Terse Labels",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind 3-way refinement judge",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        }
+      ]
+    },
+    "E51": {
+      "experimentId": "a64347e1-15cd-5641-8067-614e6a2bbbfc",
+      "name": "Knob K14 · Reasoning effort (Astra medium vs high) & n=3 sample variance floor",
+      "revision": 33,
+      "createdAt": "2026-11-25T08:25:53.917Z",
+      "overviewUrl": "/api/mapping/evals/experiments/a64347e1-15cd-5641-8067-614e6a2bbbfc/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 30,
+        "total": 30
+      },
+      "phases": [
+        {
+          "nodeId": "phase/medium",
+          "label": "Astra / medium (3 topics x 3 samples)",
+          "status": "finished",
+          "counts": {
+            "finished": 9,
+            "total": 9
+          }
+        },
+        {
+          "nodeId": "phase/high",
+          "label": "Astra / high (3 topics x 3 samples)",
+          "status": "finished",
+          "counts": {
+            "finished": 9,
+            "total": 9
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind swapped medium-vs-high judge",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        }
+      ]
+    },
+    "E52": {
+      "experimentId": "fdd0c2a9-0e0d-5779-85d3-472268cc4cab",
+      "name": "Knob K13 · 1-pass + planar optimizer vs 2-pass diagnostic self-critique refinement",
+      "revision": 35,
+      "createdAt": "2026-11-25T08:19:34.590Z",
+      "overviewUrl": "/api/mapping/evals/experiments/fdd0c2a9-0e0d-5779-85d3-472268cc4cab/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 32,
+        "total": 32
+      },
+      "phases": [
+        {
+          "nodeId": "phase/pass1",
+          "label": "Pass 1 · Single-pass 2-tier multi-router + planar-opt",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        },
+        {
+          "nodeId": "phase/pass2",
+          "label": "Pass 2 · Diagnostic critique-and-revise + planar-opt",
+          "status": "finished",
+          "counts": {
+            "finished": 8,
+            "total": 8
+          }
+        },
+        {
+          "nodeId": "phase/judge",
+          "label": "Blind position-swapped pairwise judge",
+          "status": "finished",
+          "counts": {
+            "finished": 16,
+            "total": 16
+          }
+        }
+      ]
+    },
+    "E53": {
+      "experimentId": "6ec86a9a-07d0-4ed7-92f7-8a7d1e524b02",
+      "name": "Build a linked canvas stack",
+      "revision": 43,
+      "createdAt": "2026-11-26T02:30:33.245Z",
+      "overviewUrl": "/api/mapping/evals/experiments/6ec86a9a-07d0-4ed7-92f7-8a7d1e524b02/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 39,
+        "total": 39
+      },
+      "phases": [
+        {
+          "nodeId": "phase/core",
+          "label": "01 · Discover the core",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/seed",
+          "label": "02 · Build the seed",
+          "status": "finished",
+          "counts": {
+            "finished": 4,
+            "total": 4
+          }
+        },
+        {
+          "nodeId": "phase/focus",
+          "label": "03 · Nominate descendant scopes",
+          "status": "finished",
+          "counts": {
+            "finished": 12,
+            "total": 12
+          }
+        },
+        {
+          "nodeId": "phase/shortlist",
+          "label": "04 · Select six scopes",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/descendants",
+          "label": "05 · Build six descendants",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/survey",
+          "label": "06 · Find gaps and layers",
+          "status": "finished",
+          "counts": {
+            "finished": 10,
+            "total": 10
+          }
+        },
+        {
+          "nodeId": "phase/select",
+          "label": "07 · Choose two neighbors",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/first",
+          "label": "08 · Project the first member",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/second",
+          "label": "09 · Project the neighbor",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        },
+        {
+          "nodeId": "phase/publish",
+          "label": "10 · Verify and publish",
+          "status": "finished",
+          "counts": {
+            "finished": 2,
+            "total": 2
+          }
+        }
+      ]
+    },
+    "E54": {
+      "experimentId": "d411e525-ad74-5ee2-8f7e-b0e341907e31",
+      "name": "3+1 · Peer-graph descendants vs E53 hub-and-spoke",
+      "revision": 7,
+      "createdAt": "2026-11-28T05:28:00.889Z",
+      "overviewUrl": "/api/mapping/evals/experiments/d411e525-ad74-5ee2-8f7e-b0e341907e31/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 7,
+        "total": 7
+      },
+      "phases": [
+        {
+          "nodeId": "phase/descendants",
+          "label": "01 · Project six descendants",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/metrics",
+          "label": "02 · Compare topology",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E55": {
+      "experimentId": "1d9b8a64-04e8-5358-8acf-0cd1d24680d5",
+      "name": "3+1 · Same-canvas expansion vs E53 seed",
+      "revision": 4,
+      "createdAt": "2026-11-28T05:28:24.074Z",
+      "overviewUrl": "/api/mapping/evals/experiments/1d9b8a64-04e8-5358-8acf-0cd1d24680d5/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 4,
+        "total": 4
+      },
+      "phases": [
+        {
+          "nodeId": "phase/seed",
+          "label": "01 · Expand the seed",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/metrics",
+          "label": "02 · Compare topology",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E56": {
+      "experimentId": "2e0d5a1e-17c7-5f7e-8099-e0f2452fe893",
+      "name": "Clean 3+1 · Peer-graph descendants vs E53",
+      "revision": 7,
+      "createdAt": "2026-11-28T15:38:54.596Z",
+      "overviewUrl": "/api/mapping/evals/experiments/2e0d5a1e-17c7-5f7e-8099-e0f2452fe893/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 7,
+        "total": 7
+      },
+      "phases": [
+        {
+          "nodeId": "phase/descendants",
+          "label": "01 · Project six descendants",
+          "status": "finished",
+          "counts": {
+            "finished": 6,
+            "total": 6
+          }
+        },
+        {
+          "nodeId": "phase/metrics",
+          "label": "02 · Compare topology",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E57": {
+      "experimentId": "653ecb83-e3c6-55df-825b-3f89a5299a50",
+      "name": "Clean 3+1 · Same-canvas expansion vs E53 seed",
+      "revision": 4,
+      "createdAt": "2026-11-28T15:32:51.265Z",
+      "overviewUrl": "/api/mapping/evals/experiments/653ecb83-e3c6-55df-825b-3f89a5299a50/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 4,
+        "total": 4
+      },
+      "phases": [
+        {
+          "nodeId": "phase/seed",
+          "label": "01 · Expand the seed",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/metrics",
+          "label": "02 · Compare topology",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    },
+    "E58": {
+      "experimentId": "7b210334-4764-5ec7-8e5c-7c76ff133509",
+      "name": "Canvas 3 · Line-distribution reshaping (Editor & CanvasState priority)",
+      "revision": 4,
+      "createdAt": "2026-11-29T00:49:37.637Z",
+      "overviewUrl": "/api/mapping/evals/experiments/7b210334-4764-5ec7-8e5c-7c76ff133509/overview",
+      "status": "finished",
+      "counts": {
+        "finished": 4,
+        "total": 4
+      },
+      "phases": [
+        {
+          "nodeId": "phase/reshape",
+          "label": "01 · Reshape distributions (wave 1)",
+          "status": "finished",
+          "counts": {
+            "finished": 3,
+            "total": 3
+          }
+        },
+        {
+          "nodeId": "phase/metrics",
+          "label": "02 · Distribution metrics",
+          "status": "finished",
+          "counts": {
+            "finished": 1,
+            "total": 1
+          }
+        }
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "from": "E02",
+      "to": "E01",
+      "type": "shared-inputs",
+      "placement": "reference",
+      "evidence": {
+        "agentContextId": "saved-agent-context-4d7a8b9e-2ffb-46ea-a2e0-d49a9067802e",
+        "layoutTemplateId": "cd88600f-9922-4a80-a5df-6a84c463a71d"
+      }
+    },
+    {
+      "from": "E04",
+      "to": "E03",
+      "type": "shared-input",
+      "placement": "reference",
+      "evidence": {
+        "agentContextId": "saved-agent-context-b4df6a6c-83f6-428f-9247-7bd2f2548e7c"
+      }
+    },
+    {
+      "from": "E07",
+      "to": "E04",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "evidence": {
+        "parentPromptId": "6a9c0f27-0b23-422f-965d-cc8ca56212e3",
+        "parentVersion": 1,
+        "childPromptId": "6b12006b-3de1-4e03-8dda-3410cacad2e0"
+      }
+    },
+    {
+      "from": "E08",
+      "to": "E04",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "evidence": {
+        "parentPromptId": "6a9c0f27-0b23-422f-965d-cc8ca56212e3",
+        "parentVersion": 1,
+        "childPromptId": "d74122d6-8c6c-457a-9ea8-b956d989cd68"
+      }
+    },
+    {
+      "from": "E08",
+      "to": "E07",
+      "type": "paired-comparison",
+      "placement": "reference",
+      "evidence": {
+        "commitRange": "03f2168deba364103c2450ca9b8168cd1fc9ddc5..81f05a2bf9efa2334985d2298dcbd7b044dc4c1e",
+        "dimension": "history-structure-timing"
+      }
+    },
+    {
+      "from": "E06",
+      "to": "E05",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "evidence": {
+        "parentPromptId": "6842c979-55e4-459f-acd8-27e03df51df9",
+        "parentVersion": 5,
+        "childPromptId": "68561489-721c-4ac0-b269-3b3f6f662a53"
+      }
+    },
+    {
+      "from": "E09",
+      "to": "E05",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "scope": "Phase 3 canvas-expansion prompts",
+      "evidence": {
+        "parentPromptId": "6842c979-55e4-459f-acd8-27e03df51df9",
+        "parentVersion": 5
+      }
+    },
+    {
+      "from": "E10",
+      "to": "E09",
+      "type": "reused-outputs-and-derived-prompt",
+      "placement": "child",
+      "scope": "Four initial Phase 2 C1 outputs",
+      "evidence": {
+        "parentPromptId": "a55a7264-84e2-4285-a4c3-9cd252ebd0d5",
+        "parentVersion": 1,
+        "childPromptId": "cabd33be-5ed4-4e41-a61a-54a45f770825"
+      }
+    },
+    {
+      "from": "E12",
+      "to": "E11",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "evidence": {
+        "parentPromptId": "783b2232-709d-4c13-8e3e-311739be5983",
+        "parentVersion": 1,
+        "childPromptId": "0b3af2dd-ba89-4032-936a-40070a3e167e",
+        "executedChildVersion": 2
+      }
+    },
+    {
+      "from": "E13",
+      "to": "E12",
+      "type": "reused-outputs",
+      "placement": "child",
+      "scope": "Saved Phase 2 trees"
+    },
+    {
+      "from": "E14",
+      "to": "E12",
+      "type": "reused-outputs",
+      "placement": "child",
+      "scope": "One core tree per repository"
+    },
+    {
+      "from": "E15",
+      "to": "E14",
+      "type": "reused-outputs",
+      "placement": "child",
+      "scope": "First Phase 1 canvas per repository"
+    },
+    {
+      "from": "E15",
+      "to": "E12",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Matched core trees"
+    },
+    {
+      "from": "E16",
+      "to": "E12",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "scope": "Core discovery",
+      "evidence": {
+        "parentPromptId": "0b3af2dd-ba89-4032-936a-40070a3e167e",
+        "parentVersion": 4,
+        "childPromptId": "aa99c302-b7f5-46de-80d5-f7224b19cc2b",
+        "executedChildVersion": 1
+      }
+    },
+    {
+      "from": "E16",
+      "to": "E14",
+      "type": "shared-prompts",
+      "placement": "reference",
+      "scope": "Canvas generation and both expansions",
+      "evidence": {
+        "promptId": "a46e491f-784a-4c4e-9b6e-a85356723da3",
+        "versions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "from": "E17",
+      "to": "E12",
+      "type": "reused-outputs",
+      "placement": "child",
+      "scope": "Three Mapping and three Ghostty Phase 2 trees"
+    },
+    {
+      "from": "E18",
+      "to": "E16",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "scope": "Ghostty core view prompts",
+      "evidence": {
+        "parentPromptId": "aa99c302-b7f5-46de-80d5-f7224b19cc2b",
+        "parentVersion": 1
+      }
+    },
+    {
+      "from": "E18",
+      "to": "E14",
+      "type": "prompt-derivation",
+      "placement": "reference",
+      "scope": "View-specific recursive expansion prompts",
+      "evidence": {
+        "parentPromptId": "a46e491f-784a-4c4e-9b6e-a85356723da3",
+        "parentVersion": 2
+      }
+    },
+    {
+      "from": "E19",
+      "to": "E05",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Mapping canvas alternatives"
+    },
+    {
+      "from": "E19",
+      "to": "E10",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "C1 style comparison"
+    },
+    {
+      "from": "E19",
+      "to": "E12",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Mapping and Ghostty core trees"
+    },
+    {
+      "from": "E19",
+      "to": "E14",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Ghostty canvas lineage"
+    },
+    {
+      "from": "E19",
+      "to": "E15",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Ghostty source mappings"
+    },
+    {
+      "from": "E20",
+      "to": "E18",
+      "type": "reused-outputs",
+      "placement": "child",
+      "scope": "Sample 1 with examples of each 3+1 core tree"
+    },
+    {
+      "from": "E21",
+      "to": "E16",
+      "type": "prompt-derivation",
+      "placement": "child",
+      "scope": "Ghostty P1 input and canvas prompt",
+      "evidence": {
+        "parentPromptId": "a46e491f-784a-4c4e-9b6e-a85356723da3",
+        "parentVersion": 1,
+        "childPromptId": "939c1f43-c7f6-4c1a-8864-349c095f3a63",
+        "agentContextId": "saved-agent-context-63f31964-5848-4ed2-b47f-eee31575b626"
+      }
+    },
+    {
+      "from": "E22",
+      "to": "E16",
+      "type": "reused-outputs-and-derived-prompt",
+      "placement": "reference",
+      "scope": "Breadth-first Ghostty seed and shared first-pass writer"
+    },
+    {
+      "from": "E23",
+      "to": "E16",
+      "type": "reused-outputs-and-derived-prompt",
+      "placement": "reference",
+      "scope": "Ghostty first-pass sample 1 and recursive writer"
+    },
+    {
+      "from": "E24",
+      "to": "E21",
+      "type": "prompt-derivation",
+      "placement": "reference",
+      "scope": "Original seeded planner and standardized v6 builder"
+    },
+    {
+      "from": "E24",
+      "to": "E16",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Ghostty breadth-first core tree"
+    },
+    {
+      "from": "E25",
+      "to": "E24",
+      "type": "prompt-derivation",
+      "placement": "reference",
+      "scope": "Planner varies the core seed; same checkout and aggregation prompt v1",
+      "evidence": {
+        "parentPromptId": "939c1f43-c7f6-4c1a-8864-349c095f3a63",
+        "parentVersion": 1,
+        "childPromptId": "497a1b04-502c-4971-bbf0-966629760533"
+      }
+    },
+    {
+      "from": "E26",
+      "to": "E24",
+      "type": "prompt-variation",
+      "placement": "reference",
+      "evidence": {
+        "agentContextId": "saved-agent-context-63f31964-5848-4ed2-b47f-eee31575b626"
+      }
+    },
+    {
+      "from": "E27",
+      "to": "E25",
+      "type": "prompt-variation",
+      "placement": "reference",
+      "evidence": {
+        "agentContextId": "saved-agent-context-e1d6b426-0796-44f6-8b20-d028737897cc"
+      }
+    },
+    {
+      "from": "E28",
+      "to": "E23",
+      "type": "reused-outputs-and-prompt",
+      "placement": "reference",
+      "scope": "Recursive expansion sample 1 (step 2) and the same recursive prompt v1"
+    },
+    {
+      "from": "E29",
+      "to": "E23",
+      "type": "reused-outputs-and-derived-prompt",
+      "placement": "reference",
+      "scope": "Step 1 and 2 canvases; prompt varies the recursive writer"
+    },
+    {
+      "from": "E29",
+      "to": "E28",
+      "type": "reused-outputs",
+      "placement": "reference",
+      "scope": "Step 3 and 4 canvases"
+    },
+    {
+      "from": "E30",
+      "to": "E29",
+      "type": "same-inputs-prompt-variation",
+      "placement": "reference",
+      "scope": "Same step 1-4 canvases; prompt varies E29's to return only the projection of A, selectively"
+    },
+    {
+      "from": "E31",
+      "to": "E30",
+      "type": "same-inputs-prompt-variation",
+      "placement": "reference",
+      "scope": "Same step 1-4 canvases; splits E30's prompt and returns only a ranked set of candidate A's, allowing node subtrees across diagrams"
+    }
+  ]
+}

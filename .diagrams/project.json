@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "project-4971c06b-83d5-49eb-998d-043d5fc2dca4",
+  "name": "canvas-domain-model",
+  "diagramSetIds": [],
+  "createdAt": "2026-09-16T18:56:45.485425+00:00",
+  "updatedAt": "2026-11-20T20:57:20.005Z",
+  "defaultDomainProfileId": "source-code",
+  "repositories": [
+    {
+      "id": "repo-ce67f2af4410036fce1ce12f",
+      "name": "worktree-perf-debug",
+      "identity": "worktree-perf-debug",
+      "checkoutRoots": []
+    },
+    {
+      "id": "repo-0e96354b26ae0f2af33473cd",
+      "name": "Ghostty",
+      "identity": "Ghostty",
+      "checkoutRoots": []
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "source-51c0bd96f1ef196477e73147",
+      "repositoryIdentity": "source-51c0bd96f1ef196477e73147",
+      "corpus": {
+        "kind": "git-worktree",
+        "root": ".",
+        "revision": "8ca143700ca4d2c870f1101b8cd4601ab68abd41"
+      },
+      "domainProfileId": "source-code"
+    },
+    {
+      "sourceId": "source-a3842cdcdbbf0500254297f0",
+      "repositoryIdentity": "source-a3842cdcdbbf0500254297f0",
+      "corpus": {
+        "kind": "git-worktree",
+        "root": "sources/source-a3842cdcdbbf0500254297f0",
+        "revision": "682c7b93ce3e0a52b579c2b65b4c06bb392e7180"
+      },
+      "domainProfileId": "source-code"
+    },
+    {
+      "sourceId": "source-6a83f7733b1bf4b526a5b509",
+      "repositoryIdentity": "source-6a83f7733b1bf4b526a5b509",
+      "corpus": {
+        "kind": "git-worktree",
+        "root": "sources/source-6a83f7733b1bf4b526a5b509",
+        "revision": "fe3552441192ccbea91d117668e7f3a9eb097baf"
+      },
+      "domainProfileId": "source-code"
+    },
+    {
+      "sourceId": "source-de78c045c9ee1b01396a4778",
+      "repositoryIdentity": "source-de78c045c9ee1b01396a4778",
+      "corpus": {
+        "kind": "git-worktree",
+        "root": "sources/source-de78c045c9ee1b01396a4778",
+        "revision": "ea8b12a8a9894b5259c441eadd8f6f0c65e215af"
+      },
+      "domainProfileId": "source-code"
+    }
+  ],
+  "projectGroups": [
+    {
+      "id": "group-repo-ce67f2af4410036fce1ce12f",
+      "name": "worktree-perf-debug",
+      "sources": [
+        {
+          "kind": "repository",
+          "repositoryId": "repo-ce67f2af4410036fce1ce12f",
+          "mountPath": "repo_src/worktree-perf-debug"
+        }
+      ]
+    },
+    {
+      "id": "group-repo-0e96354b26ae0f2af33473cd",
+      "name": "Ghostty",
+      "sources": [
+        {
+          "kind": "repository",
+          "repositoryId": "repo-0e96354b26ae0f2af33473cd",
+          "mountPath": "repo_src/ghostty"
+        }
+      ]
+    }
+  ]
+}

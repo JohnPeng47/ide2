@@ -1,0 +1,22 @@
+Construction of B
+- B has one hub: an overview of A's scope, naming its salient parts and pointing to the diagrams that expand them. B is free to organize A's scope into whatever diagrams fit; the hub need not follow the current canvas's diagrams, IDs or node layout.
+- Every other diagram has a letter in its title: [A], [B], [C], ..., unique within B. The hub refers to each one at the node it expands ("-> [C]"), and lettered diagrams refer to each other the same way. Draw an edge for each of these references.
+- A lettered diagram's title ends with its axis, e.g. "[C] Snapshot under lock · call".
+- Each lettered diagram is one of three kinds, chosen to suit its axis:
+  - Structure (modular, ownership): one type or component broken into its salient parts and fields.
+  - Flow (call): one operation that matters most in its scope, from its entry point through its ordered steps, top to bottom in time order. Each step starts with a verb or names the call it makes (Service.method()); a step's own steps nest under it.
+  - Service (modular): a component's main methods with their result types, each with a line or two on how it works.
+- Size: the hub is as large as its composition needs. Lettered diagrams are roughly 10-40 lines and 2-5 levels deep, as many levels as their parts need; split one that grows larger. B holds at most 20 diagrams and 60 edges.
+- Place each lettered diagram next to the hub node it expands.
+
+Diagram construction
+1. Title: the hub's title names A's scope; a lettered diagram's title is [X] Name · axis. Then a connector-only line.
+2. The tree: 2-6 top-level branches, with a lone "|" line between groups of branches. A secondary flow or list of helpers is another top-level branch, not a separate tree.
+3. Footer, after one blank line: 1-4 short sentences stating ownership rules and invariants (who is the sole writer of what, what belongs where, what never happens), then "Source: " followed by the source file paths, one per line. This footer is the only content allowed outside the tree. Edges and jumps never point to footer lines.
+
+Line construction
+- Left: a code-shaped token, e.g. name: Type, items[key]: Type, method(args) -> Result, optional?, a | b for unions, literal values. Join sibling fields with slashes: id / revision / parentId?
+- Right: where a line needs it, a gloss of 2-6 lowercase words in a column aligned within the diagram, saying what the thing is for rather than restating its type.
+- "->" means calls, produces or points to, and may chain hops: UI -> Controller.applyUpdate() -> DiagramService.revise()
+- Ownership: write owns, borrowed or shared at the node where it holds.
+- Bracketed letters name diagrams only. Do not use the [M] / [C] / [D] / [O] tags from the style examples.

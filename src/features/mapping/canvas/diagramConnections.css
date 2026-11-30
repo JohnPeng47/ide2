@@ -1,0 +1,18 @@
+.diagram-connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 6; }
+.diagram-connections text { font: var(--text-md) var(--font-mono); paint-order: stroke; stroke: var(--surface-raised); stroke-width: 3px; }
+.diagram-connection-hit { pointer-events: stroke; cursor: pointer; }
+.diagram-connection-hit:focus { outline: none; stroke: color-mix(in srgb, var(--accent-info) 25.000%, transparent); }
+.diagram-connection-focus { fill: none; stroke: currentColor; stroke-width: 7px; opacity: .25; pointer-events: none; }
+.edge-focus-overlay { color: var(--accent-cyan); position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; }
+.edge-focus-overlay > svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.edge-focus-overlay rect { fill: none; stroke: currentColor; stroke-width: 2px; }
+.edge-focus-overlay .connection-current-node { color: var(--accent-success); fill: currentColor; fill-opacity: .28; }
+.edge-focus-hint { position: absolute; display: flex; gap: 3px; padding: 3px; border: 1px solid currentColor; border-radius: var(--radius-md); background: var(--surface-raised); box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-color) 53.333%, transparent); pointer-events: auto; }
+.edge-focus-hint[data-orientation=horizontal] { transform: translate(-50%, calc(-100% - 8px)); }
+.edge-focus-hint[data-orientation=vertical] { transform: translate(8px, -50%); }
+.edge-focus-hint button { min-width: 22px; padding: 1px 5px; border: 0; border-radius: 2px; color: var(--accent-primary); background: var(--surface-hover); font: var(--text-lg)/20px var(--font-mono); }
+.edge-focus-hint button:hover { background: var(--border-strong); }
+.edge-focus-hint kbd { font: inherit; }
+.diagram-content-node[aria-current=location] { outline: 1px dashed var(--text-primary); outline-offset: 1px; }
+[data-edge-direction=incoming] { color: #b163ce; }
+[data-edge-direction=outgoing] { color: #df8835; }

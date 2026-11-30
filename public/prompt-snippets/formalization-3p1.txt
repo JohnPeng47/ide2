@@ -1,0 +1,32 @@
+The 3+1 model of a codebase and its canvases
+
+1. The codebase layer G_C = (C, D_C, {mod, call, own})
+- C is the code itself: files, symbols, types and spans. It is what canvas nodes are grounded in. Physical file layout is not an organizing principle; modular structure abstracts it away.
+- The +1, data dependency D_C: the directed graph of what needs what for the program to compute its result (producer above consumer). It exists before any organization is chosen and does not change with it. Raw data dependency can contain cycles (feedback, retry and acknowledgement loops); condensing each cycle into one composite makes it acyclic.
+- The 3 organizational structures:
+  1. Modular structure (mod): groups components into logical, semantic wholes above the file layout. It keeps boundaries and visibility (what a component exposes versus keeps internal) and the dependency graph between components (depender above dependee). Keep its roles distinct: "A exposes B" (mod:exposed / mod:internal) is not "A imports B" (mod:dep).
+  2. Call (call): which activation invokes which at run time (caller above callee), including ordered execution sequences. Recursion forms cycles.
+  3. Ownership (own): responsibility for state, storage, resources and their lifetimes: who creates, retains, mutates or releases them, and where responsibility is handed off (owner above owned within one lifetime scope).
+
+2. A canvas K = (V_K, A_K, T_K, E_K, mu_K, Phi_K) is a local, perspective-specific projection of a slice of G_C
+- V_K: the canvas's nodes.
+- mu_K: grounding. It maps a node to the code it stands for. A node may be ungrounded (a logical category, a phase, a concept); such nodes are exempt from code-level checks. A grounded modular whole covers its grounded parts.
+- A_K: the active vertical axes, a nonempty subset of {mod, call, own, data}. A canvas chooses which lenses act as depth here.
+- T_K: vertical (compositional) edges, each labeled with one active axis and optionally a role (mod:exposed, mod:internal, mod:dep, own:create, own:retain, own:mutate, own:release). Each axis must be acyclic within K. Resolve a cycle in the code either by condensing it into one composite node (a modular grouping) with the members beneath it, or by demoting the back-edge to a horizontal edge.
+- The axes are independent. Their union need not be acyclic: a node can sit above another in own while sitting below it in call.
+- E_K: horizontal (associative) edges. Any relation this canvas does not treat as depth: relations on inactive axes, demoted back-edges, borrowing, references and cross-cutting links. Cycles are allowed.
+- Phi_K: invariants and contracts (sole writer, atomicity, ordering, idempotency, failure behaviour) attached to nodes, edges or groups of nodes. They are stated as invariants, never drawn as fake structural edges.
+- Soundness: a grounded vertical edge is justified by the matching relation in G_C and respects its global order across distinct cycles.
+
+3. The visual layer: cards and occurrences
+- A diagram card lays out a local subgraph of K as one ASCII tree. Edges between cards show T_K and E_K relations that cross cards.
+- A node may be drawn in several places (occurrences) under the same code-shaped name. Identity, and acyclicity, belong to the node, not to where it is drawn.
+- A card may name a primary axis that sets its vertical direction; other relations appear as annotated lines or edges.
+
+4. Several canvases (an atlas)
+Canvases are not forced into one global hierarchy. Grounding relates them through G_C:
+- Data ordering: code grounded in K1 sits upstream of code grounded in K2 in data dependency. This holds whatever lenses K1 and K2 use.
+- Modular zoom or layering: K2 covers the internals behind one boundary node of K1, or K2 sits on a lower dependency layer.
+- Call or ownership ordering: K1 invokes into K2, or holds lifetime authority over what K2 shows.
+- Orthogonal lenses: K1 and K2 ground overlapping code under different organizational lenses.
+- Divergence inside a cycle: two canvases may order the members of one cycle differently; both are sound.

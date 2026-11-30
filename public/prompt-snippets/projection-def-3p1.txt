@@ -1,0 +1,20 @@
+Cross-canvas projection
+A cross-canvas projection maps a chosen subset A of a source canvas, grounded in the code region mu(A), to a new self-contained canvas B. In a linked stack it also opens doorways between the source canvas, B, any descendant canvases B opens onto, and any neighbouring projection in B's layer.
+
+- Subset A: one or more whole diagrams, or nodes together with everything beneath them, from the source canvas. A fixes B's scope mu(A).
+- B is a local chart of mu(A) at finer resolution, along active axes chosen from {mod, call, own, data}. B is an organic peer graph of grounded diagram cards, not a hub-and-spoke table of contents: the source canvas above already gives the overview of A.
+- Vertical position through the codebase layer:
+  - B sits below the source canvas by modular zoom (B's grounded code lies inside mu(A), crossing A's exposed boundaries into their internals) and/or by global ordering in data dependency, mod, call or own.
+  - Every grounded vertical edge in B respects the global order of its axis across distinct cycles. Inside one cycle, condense the cycle into a modular composite or demote the back-edge to a horizontal edge in B.
+  - Where B uses several axes (own state cards beside call flow cards and mod boundary cards), those cards connect directly to each other through real code relations (data, call, own, mod:dep), never through a synthetic hub that groups them by axis.
+- Overlap through shared grounding:
+  - B shares grounded code entities with the source canvas above, with any descendant canvases below and with neighbouring projections in its layer. A shared concept keeps the exact same code-shaped token on every canvas.
+  - Maximize shared grounding at B's upper and lower boundaries without copying A verbatim or reproducing what a descendant canvas already expands. Where B reaches a concept a descendant expands, name its boundary token cleanly so a doorway can open onto it directly.
+- Properties of B:
+  - Selective and spread: expand the salient mechanisms from all of A; leave secondary details as one-line summaries or footer invariants.
+  - Scope-faithful: cover mu(A) and no more. A relation that leaves mu(A) stays an annotated line naming the outside diagram or canvas and symbol, e.g. "-> other-diagram: entryPoint()". Edges stay inside B.
+  - Axis purity: each card follows one primary vertical axis. When a branch turns onto another axis that deserves depth, connect it by a real labeled edge to a peer card on that axis.
+  - Balance: across B, balance structural cards (mod boundaries, own state and lifetimes) with behavioural cards (call flows, data pipelines), wired together by the actual data, call and own relations between them.
+- Doorways (linked stacks only):
+  - The source canvas keeps its layout, edges and ASCII, surfacing a boundary symbol only where an entry point is collapsed.
+  - Jumps bind concept to concept: from the source canvas's selected nodes into the exact cards in B that refine them, and from B's cards into the matching grounded nodes of descendants and neighbours.

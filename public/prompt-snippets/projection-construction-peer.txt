@@ -1,0 +1,23 @@
+Construction of B (peer graph, no hub)
+- No synthetic hub: do not create an overview or table-of-contents diagram whose purpose is to list and point to the other diagrams. Every card in B owns a concrete, grounded slice of mu(A): a component boundary, an owned state or lifetime scope, a key execution flow, or a data pipeline.
+- Real peer graph: partition A's scope directly into 3–12 cohesive peer cards (at most 20 diagrams and 60 edges). A card may sit centrally only when it stands for a real coordinating entity in the code with genuine incoming and outgoing relations, not a box with no incoming edges that points at every other card.
+- Every edge is a code relation: draw an edge between two cards only for a real relation in the codebase layer: data (produces or feeds), call (invokes, returns, calls back), own (creates, retains, mutates, releases, hands off) or mod (mod:dep, or a genuine exposed-to-internal refinement). Include real peer-to-peer interactions and feedback cycles. Never draw table-of-contents pointer edges.
+- No letter indexing: give each card a clear domain name and a title of the form "Name · axis", e.g. "Request admission · call", "Session state · own", "Storage boundary · mod", "Normalization pipeline · data". A line that refers to another card names it directly ("-> Storage boundary: commit()") and is the endpoint of a labeled edge to the exact line it refers to.
+
+Card kinds, chosen by the card's axis
+- mod: a logical component boundary, its exposed interface versus internal parts, and its key cross-boundary dependencies.
+- own: state, storage and resources held within one lifetime scope, with explicit creates / retains / mutates / releases / hand-off roles.
+- call: one salient operation from its entry point through its ordered activations (Service.method()), nesting sub-calls under their callers and showing with "->" the values produced and consumed.
+- data: use when a pure producer-to-consumer transformation is clearer than any organizational lens; demote feedback loops to horizontal edges.
+
+Diagram construction
+1. Title: "Name · axis", then a connector-only line ("|").
+2. Tree: 2–6 top-level branches, roughly 10–45 lines and 2–5 levels deep; split a card that grows larger along a real boundary in the code. Use a lone "|" line between groups of branches.
+3. Footer, after one blank line: 1–4 short sentences stating ownership rules, lifetime scopes and cross-branch invariants (sole writer, atomicity, ordering, failure behaviour), then "Source: " followed by the source file paths, one per line. Edges and jumps never point to footer lines.
+
+Line construction
+- Left: a code-shaped token, e.g. name: Type, items[key]: Type, method(args) -> Result, a | b for unions, slash-joined sibling fields id / revision / parentId?
+- Right: where a line needs it, a gloss of 2–6 lowercase words in a column aligned within the diagram.
+- "->" means calls, produces or points to, and may chain hops.
+- Mark exposed / internal, or owns / creates / mutates / releases / borrowed, at the node where it holds.
+- Do not use the [M] / [C] / [D] / [O] tags from the style examples.

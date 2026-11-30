@@ -1,0 +1,10 @@
+Edges. Connect diagrams with labeled edges only for real relationships in the codebase layer: data dependencies (data), dynamic calls and callbacks (call), ownership and lifetime handoffs (own), or cross-boundary module dependencies and refinements (mod). Never draw an edge whose only role is a table-of-contents pointer ("overview -> [A]"). Include genuine peer-to-peer interactions and feedback cycles, but avoid redundant edges that clog the viewport. Place heavily connected diagrams next to each other to keep edges short.
+
+Jumps (linked canvas sets only). Use few, deliberate jumps: 2–3 out of each canvas on average, about 20–25 across the whole set. Bind every jump directly to the matching grounded concept line on both sides, never to a summary box. Spend jumps first on entrances from the source canvas into the exact diagrams that refine them, then on exits to descendants and neighbours where a concept continues across canvases. Keep other cross-canvas links as annotated lines naming the target canvas, diagram and node, without a jump. Compute each jump's startColumn and endColumn from the exact final text of its line, for example with a short script; do not count columns by hand.
+
+Positioning. Let the code's structure, not a radial star, drive the 2D arrangement:
+- Top to bottom: follow the canvas's dominant ordering (upstream to downstream in data dependency, caller to callee in call, exposed boundary to internal refinement in mod).
+- Left to right: place peer collaborators, parallel components and orthogonal lenses side by side, e.g. an own state diagram directly beside the call diagram that mutates it.
+- Surround a central diagram with neighbours only when the code has a genuine coordinating core with both incoming and outgoing relations; never synthesize an overview to sit in the middle.
+
+Spacing. Keep gaps between neighbouring diagrams roughly uniform so no diagram is stranded in a corner. Diagrams must not overlap: a diagram's width is its longest line and its height is its line count.

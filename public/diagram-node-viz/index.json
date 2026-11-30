@@ -1,0 +1,9 @@
+{
+  "canvases": {
+    "representation-e77d1d97-b0fc-49e6-86c1-a6e1bd09cf74": "canvas-3-mappings.json"
+  },
+  "workloads": [
+    {"id":"workspace","name":"Canvas workspace tests","commit":"60ccd4c0e9427dcd1aad58067ba11024452e4700","file":"workspace.json"},
+    {"id":"integration","name":"Static analysis integration","commit":"60ccd4c0e9427dcd1aad58067ba11024452e4700","file":"integration.json"}
+  ]
+}

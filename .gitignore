@@ -1,0 +1,23 @@
+dist/
+.diagrams/canvas-domain-model/
+node_modules/
+coverage/
+benchmarks/.runs/
+tests/perf/.results/
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+
+/softwarez/
+
+# Reproducible static-analysis graphs are large; retain local artifacts and commit run manifests.
+docs/analysis/artifacts/*.json.gz
+docs/analysis/artifacts/*.tmp
+
+dist-viewer/
+.viewer-build-*/
+tests/browser/viewer/.results/

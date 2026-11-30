@@ -1,0 +1,6 @@
+:root { color-scheme:dark; background:#0f1419; color:#e3e9ec; font:16px/1.5 Inter,system-ui,sans-serif }
+* { box-sizing:border-box } body {margin:0} a {color:#8acbd7} a:focus-visible,button:focus-visible {outline:2px solid #8acbd7}
+.library {max-width:54rem; margin:auto; padding:clamp(1.5rem,6vw,5rem) 1.5rem} .library h1 {font-size:clamp(2rem,5vw,3rem); letter-spacing:-.045em; margin:0 0 2rem}
+.library h2 {font:600 1rem/1.4 ui-monospace,monospace; color:#aebdc5; margin-bottom:1rem}
+.library ul {list-style:none; padding:0} .library li {border-top:1px solid #303941} .library li a {display:block; padding:1rem .4rem; text-decoration:none}
+.library li a:hover {background:#1a262d; text-decoration:underline}

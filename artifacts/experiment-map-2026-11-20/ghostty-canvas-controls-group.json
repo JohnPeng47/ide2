@@ -1,0 +1,148 @@
+{
+  "requestId": "08f5b309-7589-41ae-91de-a632533b2319",
+  "name": "Canvas Full Workflow",
+  "members": [
+    {
+      "experimentId": "6823fba8-7b0e-420f-b969-617e3db600b9",
+      "description": "From the [core tree](E34/core), build [four successive seed canvases](E34/seed).\nUse [12 nomination lists](E34/focus) to choose [six descendant canvases](E34/descendants).\nFive [gap reviews](E34/evidence) ranked resize and reflow first. [Layer proposals](E34/layer) identified the two sides of Terminal.resize.\n[Linked resize graph](E34/result) · 6 canvases, 48 diagrams and 21 jumps connect geometry changes to emulator storage.\n[Fresh batch](E34/resize-01-core) · Judges [shortlist six descendants](E34/resize-01-shortlist), [choose a coverage gap](E34/resize-01-priority) and [select neighboring scopes](E34/resize-01-pair) for the [linked result](E34/resize-01-result).\nNov 25, 06:17 UTC · Latest fresh phase with saved outputs: [Judge six descendants](E34/resize-01-shortlist), 1 saved.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "End-to-end result"
+      ]
+    },
+    {
+      "experimentId": "7821c7da-cfcd-446d-8d7f-43b26df049fe",
+      "description": "Tested how to turn a core diagram into a [central diagram and connected peripherals](E14/canvas), then [expand the result](E14/expand).\nE16 reused these prompts with a breadth-first core.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Build the seed canvas"
+      ]
+    },
+    {
+      "experimentId": "d6db3d5a-0042-4bc3-b633-c1ffc3027efd",
+      "description": "The [core tree](E16/core) places Ghostty’s major subsystems before their internals.\nIts [first-pass canvas](E16/p1) supplied canvas 1 in the completed E34 seed sequence.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Build the seed canvas"
+      ]
+    },
+    {
+      "experimentId": "6fea9d8e-b5eb-40a0-8546-99dc8dfb7f75",
+      "description": "Three [first-pass canvases](E22/direct) use the same Ghostty core tree.\nThey show how much the initial layout and decomposition can vary before recursive expansion.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Build the seed canvas"
+      ]
+    },
+    {
+      "experimentId": "a17f12e3-8b9e-4a95-964f-da674c41d0e3",
+      "description": "Three [recursive expansions](E23/recursive) start from the same E16 first-pass canvas.\nSample 1 became canvas 2 in [the E34 seed sequence](E34/seed).",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Build the seed canvas"
+      ]
+    },
+    {
+      "experimentId": "df586c23-02a4-4c80-9b82-cf97c5473fad",
+      "description": "Two successive passes turn canvas 2 into [canvas 3](E28/step-3) and [canvas 4](E28/step-4).\nCanvas 4 is the seed used to choose which parts of Ghostty deserve their own canvases.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Build the seed canvas"
+      ]
+    },
+    {
+      "experimentId": "a9d44e65-09cc-40a6-b218-4c56209ce3ee",
+      "description": "Eight outputs across four seed depths expand selected diagrams in place.\nThe [canvas 4 pair](E29/step-4) is the comparison for E30’s separate child canvas.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Choose and project child canvases"
+      ]
+    },
+    {
+      "experimentId": "ca0ceb9c-5955-4688-86be-70c75120435f",
+      "description": "Given the same four seed depths as E29, choose a focus and build a self-contained child canvas.\nSeven of eight outputs finished.\nE31 separated [choosing a focus](E31/select) from building its projection.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Choose and project child canvases"
+      ]
+    },
+    {
+      "experimentId": "37c0f4da-8512-4a41-b076-3e38814e397a",
+      "description": "On canvas 4, three [focus prompts](E31/focus) produced four lists each.\nThe [six selected topics](E31/project-o3) cover GPU frames, VT parsing, keyboard input, search, font grids and scrollback.\nSample 1 for each topic supplied the six descendants in E34.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Choose and project child canvases"
+      ]
+    },
+    {
+      "experimentId": "f8b3a431-ff39-4beb-9df7-d7e5911f01fc",
+      "description": "Tested the extracted projection definition on five E31 topics, with the two earlier canvases per topic held as judge references.\nAll ten [v3 projections](E32/project-v3) finished.",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Choose and project child canvases"
+      ]
+    },
+    {
+      "experimentId": "fde2e2fe-8dad-427c-9490-e47a7cf388b0",
+      "description": "Review the seed and six descendants together.\nFive [gap reviews](E33/candidates) identified resize and reflow.\nThe third [layer proposal](E33/layer) supplied the geometry and emulator-storage scopes, joined at Terminal.resize in the [linked output](E34/result).",
+      "sectionPath": [
+        "Expansion-based construction",
+        "Find and connect missing workflows"
+      ]
+    },
+    {
+      "experimentId": "fa78995f-d25a-40bf-8972-9b6855349e5f",
+      "description": "Five [plans](E21/plan) distinguish child canvases for deeper detail from same-level canvases for related topics.\nThe [builds](E21/build) test what happens when one merged plan guides construction.",
+      "sectionPath": [
+        "Plan-based construction",
+        "Design the hierarchy up front"
+      ]
+    },
+    {
+      "experimentId": "209b9fb7-3d7c-4f34-94dc-788c55833aa3",
+      "description": "Starting with the E16 core, [five plans](E24/plan) became [one synthesis](E24/aggregate) and [three linked builds](E24/build).\nCompare with E25 to see what the initial core contributes.",
+      "sectionPath": [
+        "Plan-based construction",
+        "Compare the core tree with checkout alone"
+      ]
+    },
+    {
+      "experimentId": "87b5ec20-de63-4293-b286-7a63da73a960",
+      "description": "The checkout alone supplied [five plans](E25/plan).\nThe same [aggregation prompt](E25/aggregate) used in E24 produced one plan and three linked builds.",
+      "sectionPath": [
+        "Plan-based construction",
+        "Compare the core tree with checkout alone"
+      ]
+    },
+    {
+      "experimentId": "1c5a6fd9-ccf5-420c-acf6-b9a7a580702c",
+      "description": "Starting with the E16 core, [combine recurring components and flows](E26/aggregate) at different target lengths.\nSix [linked builds](E26/build) show how the plan translates into canvases.",
+      "sectionPath": [
+        "Plan-based construction",
+        "Vary the amount of planning guidance"
+      ]
+    },
+    {
+      "experimentId": "06cc8eb8-2563-432b-8f3d-79614d30fed1",
+      "description": "Repeat the E26 comparison from the checkout alone.\nFive [plans](E27/plan) fed six [syntheses](E27/aggregate) and six [linked builds](E27/build).",
+      "sectionPath": [
+        "Plan-based construction",
+        "Vary the amount of planning guidance"
+      ]
+    },
+    {
+      "experimentId": "044f0072-fded-4c61-b694-2a75fd2433ca",
+      "description": "Build [separate core trees](E18/core) for modular structure, calls, ownership and data dependencies.\nE20 tests whether recombining these views yields a navigable hierarchy.",
+      "sectionPath": [
+        "Coverage through four architectural views"
+      ]
+    },
+    {
+      "experimentId": "58c7e7b1-7e83-4507-aef2-a16b8ad6c8ed",
+      "description": "[Recombine four E18 trees](E20/recombine) into linked canvases at the intersections between views.\nCompare that organization with E34’s seed, descendants and [shared resize path](E34/result).",
+      "sectionPath": [
+        "Coverage through four architectural views"
+      ]
+    }
+  ]
+}
