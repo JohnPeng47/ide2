@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { loadCanvas } from './assets';
 import type { Catalog, PublicCanvas } from './format';
 import { boxTitle, rowText, type Focus } from './navigation';
 
 export function DiagramSearch({
+  inputRef,
   canvas,
   catalog,
   slug,
@@ -11,6 +12,7 @@ export function DiagramSearch({
   setGlobal,
   open,
 }: {
+  inputRef: RefObject<HTMLInputElement | null>;
   canvas: PublicCanvas;
   catalog: Catalog;
   slug: string;
@@ -57,6 +59,7 @@ export function DiagramSearch({
     <section aria-label="Diagram search">
       <h2>Find in diagrams</h2>
       <input
+        ref={inputRef}
         type="search"
         aria-label="Search diagram text"
         placeholder="Search diagram text…"

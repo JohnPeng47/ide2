@@ -4,6 +4,7 @@ import { PanelConnector } from '../shared/diagrams/PanelConnector';
 import type { Catalog, Endpoint, PublicCanvas } from './format';
 import { BoxContent } from './BoxContent';
 import { attachCamera } from './camera';
+import type { CanvasTransform } from '../../domain/core/diagrams/diagramCanvas';
 import { boxTitle, destinationLabel, focusBounds, type Focus } from './navigation';
 import { DiagramSearch } from './Search';
 import { Stats, metrics, statValues, type Metric } from './Stats';
@@ -19,6 +20,9 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
   const viewport = useRef<HTMLDivElement>(null),
     world = useRef<HTMLDivElement>(null);
   const camera = useRef<ReturnType<typeof attachCamera> | null>(null);
+  const activeEntry = useRef<string>(history.state?.canvasEntry ?? 'initial');
+  const entrySerial = useRef(0);
+  const visitedCameras = useRef(new Map<string, CanvasTransform>());
   const [url, setUrl] = useState(location.search);
   const query = useMemo(() => new URLSearchParams(url), [url]);
   const viewId = query.get('view') ?? '',
@@ -30,6 +34,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
   const [filter, setFilter] = useState(''),
     [global, setGlobal] = useState(false);
   const [folds, setFolds] = useState<Set<string>>(new Set());
+  const searchInput = useRef<HTMLInputElement>(null);
   const [source, setSource] = useState<SourceSelection>();
   const [metric, setMetric] = useState<Metric>(() => {
     const m = query.get('stat');
@@ -39,8 +44,18 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
   const [edgeId, setEdgeId] = useState<string>();
   const diagram = query.get('diagram'),
     node = query.get('node') ?? undefined;
-  const line = Number(query.get('line')) || undefined;
   const box = canvas.boxes.find((b) => b.id === diagram);
+  const requestedLine = Number(query.get('line'));
+  const line =
+    box && Number.isSafeInteger(requestedLine) && requestedLine > 0 && requestedLine <= box.rows.length
+      ? requestedLine
+      : undefined;
+  const invalidLine = query.has('line') && line === undefined;
+  const sourceKey = JSON.stringify([viewId, diagram, node, line]);
+  const lastSource = useRef<{ key: string; selection: SourceSelection } | undefined>(undefined);
+  useEffect(() => {
+    if (source) lastSource.current = { key: sourceKey, selection: source };
+  }, [source, sourceKey]);
   const ranges = useMemo(
     () => evidence?.ranges.filter((r) => r.diagram === diagram && r.node === node) ?? [],
     [evidence, diagram, node],
@@ -58,8 +73,11 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
   function visit(params: URLSearchParams) {
     const to = '?' + params;
     if (location.search !== to) {
-      history.replaceState({ ...history.state, camera: camera.current?.read() }, '', location.href);
-      history.pushState(null, '', to);
+      const departing = camera.current?.read();
+      if (departing) visitedCameras.current.set(activeEntry.current, departing);
+      history.replaceState({ ...history.state, camera: departing }, '', location.href);
+      activeEntry.current = performance.timeOrigin + '-' + ++entrySerial.current;
+      history.pushState({ canvasEntry: activeEntry.current }, '', to);
     }
     setUrl(to);
   }
@@ -126,11 +144,17 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     };
   }, [canvas]);
   useLayoutEffect(() => {
-    if (history.state?.camera) camera.current?.restore(history.state.camera);
+    const previousCamera = visitedCameras.current.get(activeEntry.current) ?? history.state?.camera;
+    if (previousCamera) camera.current?.restore(previousCamera);
     else if (box) camera.current?.frame(focusBounds(box, node, line), !!(node || line));
   }, [url, canvas, box, node, line]);
   useEffect(() => {
     const back = () => {
+      // popstate already points at the destination. Keep the departing camera by
+      // entry ID so Forward can restore it without publishing on each pan.
+      const departing = camera.current?.read();
+      if (departing) visitedCameras.current.set(activeEntry.current, departing);
+      activeEntry.current = history.state?.canvasEntry ?? 'initial';
       setUrl(location.search);
       setSource(undefined);
       setEdgeId(undefined);
@@ -139,6 +163,8 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
         e.preventDefault();
         setGlobal(e.shiftKey);
+        searchInput.current?.focus();
+        searchInput.current?.select();
         setSource(undefined);
         tab('Search');
       } else if (e.key === 'Escape') {
@@ -199,7 +225,11 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
           {evidence && (
             <button
               onClick={() => {
-                setSource(ranges[0] ?? { file: evidence.files[0].path });
+                setSource(
+                  lastSource.current?.key === sourceKey
+                    ? lastSource.current.selection
+                    : (ranges[0] ?? { file: evidence.files[0].path }),
+                );
                 if (innerWidth <= 700) setShown(false);
               }}
             >
@@ -217,7 +247,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
           <button onClick={() => camera.current?.fit()}>Fit</button>
         </nav>
       </header>
-      {((diagram && !box) || (node && !box?.anchors?.[node]) || (viewId && !saved)) && (
+      {((diagram && !box) || (node && !box?.anchors?.[node]) || (viewId && !saved) || invalidLine) && (
         <p role="status" className="notice">
           The linked location is unavailable in this snapshot.
         </p>
@@ -365,6 +395,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
             )}
             {panel === 'Search' && (
               <DiagramSearch
+                inputRef={searchInput}
                 catalog={catalog}
                 slug={slug}
                 canvas={canvas}

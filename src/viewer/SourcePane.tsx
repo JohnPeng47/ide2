@@ -90,21 +90,24 @@ export function SourcePane({
           <p role="status">Loading source…</p>
         ) : (
           <pre>
-            {actual.text.split('\n').map((line, i) => (
-              <div
-                key={i}
-                ref={i + 1 === selection.start ? target : undefined}
-                data-source-line={i + 1}
-                className={
-                  selection.start && i + 1 >= selection.start && i + 1 <= (selection.end ?? selection.start)
-                    ? 'mapped-line'
-                    : undefined
-                }
-              >
-                <span>{i + 1}</span>
-                <code>{line || ' '}</code>
-              </div>
-            ))}
+            {actual.text
+              .replace(/\n$/, '')
+              .split('\n')
+              .map((line, i) => (
+                <div
+                  key={i}
+                  ref={i + 1 === selection.start ? target : undefined}
+                  data-source-line={i + 1}
+                  className={
+                    selection.start && i + 1 >= selection.start && i + 1 <= (selection.end ?? selection.start)
+                      ? 'mapped-line'
+                      : undefined
+                  }
+                >
+                  <span>{i + 1}</span>
+                  <code>{line || ' '}</code>
+                </div>
+              ))}
           </pre>
         )}
       </div>
