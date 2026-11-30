@@ -75,3 +75,6 @@
 .connection-keys{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 16px);width:max-content;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:5px;border:1px solid #52606a;border-radius:4px;background:#191f25;color:#dce4e9;font-size:13px}
 .connection-keys span{max-width:min(24ch,100%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
 .connection-keys button{cursor:pointer;background:#222c33;color:inherit;border:1px solid #485762;border-radius:3px;padding:3px 6px}
+
+.viewer-bar .experiment-link{display:inline-flex;align-items:center;padding:0 6px;color:#a6e4e7;font-size:14px}
+@media(max-width:700px){#viewer .viewer-bar nav[aria-label="Workspace tools"]{flex-wrap:wrap}.viewer-bar .experiment-link{font-size:13px;padding:0 2px}}

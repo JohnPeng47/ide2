@@ -167,7 +167,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     const b = canvas.boxes.find((b) => b.id === el.closest('[data-box]')?.getAttribute('data-box'));
     if (!b?.rows.length) { setTraversal(undefined); return; }
     const target = { diagram: b.id, node: el.closest<HTMLElement>('[data-viewer-node]')?.dataset.viewerNode };
-    if (double && startTraversal(target)) return;
+    if (double) { startTraversal(target); return; }
     go(target, {
       read: true,
       connections: !evidence?.ranges.some((r) => r.diagram === b.id && r.node === target.node),
@@ -260,6 +260,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
         </button>
         <h1>{canvas.title}</h1>
         <nav aria-label="Workspace tools">
+          <a className="experiment-link" href="experiments/index.html">Experiments</a>
           {(['Search', 'Stats'] as const).map((p) => (
             <button
               key={p}

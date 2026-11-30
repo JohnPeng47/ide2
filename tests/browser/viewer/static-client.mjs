@@ -22,10 +22,11 @@ try {
   await buildViewer(inputDir, site, modules);
   report.modules = [...modules].sort();
   report.commit = execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
-  assert.deepEqual((await readdir(site)).sort(), ['assets', 'data', 'index.html']);
+  assert.deepEqual((await readdir(site)).sort(), ['assets', 'data', 'experiments', 'index.html']);
   const files = new Map();
   for (const name of ['index.html', ...(await readdir(path.join(site, 'assets'))).map(f => 'assets/' + f),
-    ...(await readdir(path.join(site, 'data'))).map(f => 'data/' + f)]) {
+    ...(await readdir(path.join(site, 'data'))).map(f => 'data/' + f),
+    ...(await readdir(path.join(site,'experiments'), {recursive:true})).filter(f => f.endsWith('.html')).map(f => 'experiments/' + f)]) {
     const body = await readFile(path.join(site, name));
     files.set('/' + name, body);
     report.files[name] = hash(body);
@@ -117,9 +118,34 @@ try {
   await expect(page.getByRole('complementary', {name:'Project diagram explorer'})).toBeVisible();
   await expect(page.locator('.explorer li a')).toHaveCount(expectedSlugs.length);
   await expect(page.locator('[data-box]').first()).toBeAttached();
+  await page.getByRole('link', {name:'Experiments', exact:true}).click();
+  await expect(page.getByRole('heading', {level:1})).toHaveText('From a repository tree to a focused canvas');
+  const chapters = page.locator('h2 a');
+  await expect(chapters).toHaveCount(10);
+  for (const href of await chapters.evaluateAll(links => links.map(a => a.href))) {
+    await page.goto(href);
+    const sample = page.locator('tbody a').first();
+    await sample.click();
+    await expect(page.locator('pre').first()).toBeVisible();
+    await expect(page.locator('script, form, iframe')).toHaveCount(0);
+    await page.getByRole('link', {name:'Experiment overview',exact:true}).click();
+  }
+  await page.getByRole('link', {name:'Canvas',exact:true}).click();
+  report.journeys.push('ten experiment chapters and their archived output');
   const entry = catalog.canvases[0], initial = snapshot(entry);
   if (initial.evidence) {
     report.journeys.push(...await checkConnectionNavigation(page, entryUrl + '?canvas=' + entry.slug, initial));
+    const unconnected = initial.evidence.ranges.find(r => !initial.edges.some(e => [e.from,e.to].some(t => t?.diagram === r.diagram && t.node === r.node)));
+    assert.ok(unconnected, 'A source-mapped label without connections exercises the double-click fallback');
+    await page.goto(entryUrl + '?' + new URLSearchParams({canvas:entry.slug, diagram:unconnected.diagram, node:unconnected.node}));
+    const label = page.locator('[data-box=' + JSON.stringify(unconnected.diagram) + '] [data-viewer-node=' + JSON.stringify(unconnected.node) + ']').first();
+    await label.dblclick();
+    await expect(page.locator('.source-reader')).toHaveCount(0);
+    await label.click();
+    await expect(page.locator('.source-reader')).toBeVisible();
+    await page.getByRole('button',{name:'Close source'}).click();
+    report.journeys.push('source stays closed on double-click');
+
     await page.getByRole('button', {name:'Stats',exact:true}).click();
     await expect(page.getByLabel('Source line treemap')).toBeVisible();
     await page.getByLabel('Canvas stat', {exact:true}).selectOption('percent');

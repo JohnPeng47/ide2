@@ -4,6 +4,7 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import react from '@vitejs/plugin-react';
 import { build } from 'vite';
+import { buildExperimentPages, publishExperimentPages } from './buildExperimentPages';
 import { clientProfiles } from '../client/profiles';
 import { staticBoundary } from '../client/staticBoundary';
 import { slug, snapshotSchema, type PublicCanvas, type Catalog } from '../../src/viewer/format';
@@ -56,6 +57,7 @@ export async function buildViewer(canvasesDirectory = 'viewer/canvases', outputD
     await build({ configFile: false, root: path.resolve('viewer'), envDir: process.cwd(), publicDir: false,
       base: './', plugins: [react(), ...transportPlugins()],
       worker: { plugins: transportPlugins }, build: { outDir: stage, emptyOutDir: true } });
+    const pages = await buildExperimentPages(stage);
     await mkdir(path.join(stage, 'data'));
     for (const [url, json] of data) await writeFile(path.join(stage, url), json);
     const index = await readFile(path.join(stage, 'index.html'), 'utf8');
@@ -75,6 +77,7 @@ export async function buildViewer(canvasesDirectory = 'viewer/canvases', outputD
         await rename(artifact, path.join(out, dir, file));
       }
     }
+    await publishExperimentPages(stage, out, pages);
     await rename(path.join(stage, 'index.html'), path.join(out, 'index.html'));
     console.log(canvases.size + ' canvases in ' + out + ' (bytes, gzip per file at level 9)');
     console.table(sizes);
