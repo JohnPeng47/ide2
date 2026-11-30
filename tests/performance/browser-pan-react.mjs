@@ -89,6 +89,8 @@ try {
         if (mode === 'wheel') await page.mouse.wheel(16, 0);
         else await page.mouse.move(1260 - i * 16, 760);
         await frame();
+        // Exercise a wheel stream with gaps longer than the SDK's default idle timeout.
+        if (mode === 'wheel' && i % 4 === 0) await page.waitForTimeout(85);
       };
       for (let i = 1; i <= 5; i++) await step(i);
       assert.equal(await diagram.isVisible(), false);

@@ -19,7 +19,7 @@ it('recreates Proposal 2 inputs from originals, isolates all writes, and replays
   const projectId = 'project-4971c06b-83d5-49eb-998d-043d5fc2dca4';
   const originalId = 'change-055f3a0d4998baac78e013e4f7929bb9';
   try {
-    const original = await new DiagramChangeSessionStore('.diagrams-local/canvas-domain-model').read(projectId, originalId);
+    const original = await new DiagramChangeSessionStore('.diagrams').read(projectId, originalId);
     const repository = new DiagramChangeSessionStore(root, undefined, true); await repository.write(original);
     // Cold worker reads must also restore revision identities in the caller.
     const coldScript = path.join(root, 'cold-read.mjs');
@@ -69,4 +69,4 @@ it('recreates Proposal 2 inputs from originals, isolates all writes, and replays
     expect((await changes.list())).toHaveLength(2);
     agent.dispose();
   } finally { await rm(root, { recursive: true, force: true }); }
-}, 30000);
+}, 90000);

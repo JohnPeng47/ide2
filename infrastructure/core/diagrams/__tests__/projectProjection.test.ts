@@ -1,4 +1,4 @@
-import { canvasSaveFixture, revisionCanvasFixture } from '../../../../tests/support/mappingDiagram';
+import { canvasSaveFixture } from '../../../../tests/support/mappingDiagram';
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -85,11 +85,41 @@ it("preserves projection history when either representation gains a revision", a
 it("persists the regenerated two-hop projection and retains all seven source-backed snapshots", async () => {
   const { db } = await fixture();
   const input: SaveProjectedTreeInput = JSON.parse(await readFile("docs/projections/prompt-reference-call-tree.json", "utf8"));
-  const catalog = JSON.parse(await readFile(".diagrams-parent-architecture/representations/catalog.json", "utf8"));
-  for (const revision of Object.values(catalog.revisions) as import('../../../../domain/core/representations/projectCatalog').ProjectRepresentationRevisionRecord[]) revision.content = revisionCanvasFixture(revision);
-  await db.saveRepresentationCatalog(catalog);
-  const { projection } = await db.saveProjectedTree(catalog.projectId, input);
-  const loaded = await new ProjectCatalogStore(db.storeRoot).loadRepresentationCatalog(catalog.projectId);
+  // The checked-in projection supplies stable evidence IDs. Seed just those
+  // symbols in a disposable source document so this test needs no authoring workspace.
+  const symbols = [
+    ["evidence-e3a419754ab777eba4a0552416c8cfd0", "DiagramCodeEntityMapRecord"],
+    ["evidence-590102abc882b2e7d243d76a8b627cfa", "DiagramElementMapping"],
+    ["evidence-ab8f28d73d1791277b50967791eefcd3", "referenceFromMapping"],
+    ["evidence-fcac31dbed3460c3fe520c4cce9f0e33", "ReferenceIdentity"],
+    ["evidence-b10f480a855eaa75e64fe8880451f245", "resolveReference"],
+    ["evidence-db1d8fcc2550ae381620e631a14b0729", "GenerationPromptReference"],
+    ["evidence-67f5a8d0268bf9e16095346c27ffad4d", "createGenerationPromptConfig"],
+    ["evidence-839f665d8b577e662981de4f428797e1", "GenerationPromptConfigRecord"],
+    ["evidence-da086e1596ead33611e3031c4e598c50", "runGenerationPromptTurns"],
+    ["evidence-35812718d4d75dee9f0058287cb84e0f", "DiagramRecord"],
+    ["evidence-8cb47d82ac930b744c231ae981ae1fff", "buildDerivativePrompt"],
+    ["evidence-41af472ee632333502e0d8735708d27c", "MappedArtifactBundle"],
+    ["evidence-78a5141ff49925f30b51e62dcbad8ac1", "mappedArtifactBundle"],
+    ["evidence-e09c0df024975cc94af52136cb5d0149", "importArtifact"],
+    ["evidence-fa846a3c090a2456480d3a4b1edf3309", "ImportedArtifactLibraryRecord"],
+  ];
+  const evidence = Object.fromEntries(symbols.map(([id, label]) => [id, {
+    id, handle: id, category: 'operation' as const, label, summary: label,
+    sourceRanges: [{ id: 'range-' + id, path: 'sample.ts', startLine: 1, endLine: 1, originalLines: [label] }]
+  }]));
+  const seeded = await saveDiagramFixture(db, {
+    projectId: 'project-test', name: 'Projection source', ascii: symbols.map(([, label]) => label).join('\n'), evidence,
+    mappings: symbols.map(([id, label], i) => ({
+      id: 'mapping-' + id, evidenceId: id, sourceRangeId: 'range-' + id, line: i + 1, startColumn: 1, endColumn: label.length
+    }))
+  });
+  input.sourceRepresentationId = seeded.representation.id;
+  input.sourceRevisionId = seeded.representation.currentRevisionId;
+  delete input.targetRepresentationId;
+  delete input.expectedTargetRevisionId;
+  const { projection } = await db.saveProjectedTree('project-test', input);
+  const loaded = await new ProjectCatalogStore(db.storeRoot).loadRepresentationCatalog('project-test');
   const saved = loaded.projections![projection.id];
   expect(saved).toEqual(projection);
   expect(saved.compactionProjection!.files).toHaveLength(7);
@@ -107,7 +137,7 @@ it("persists the regenerated two-hop projection and retains all seven source-bac
   expect(result.ascii).not.toContain("PiDiagramAgentRuntime");
   const linkedFiles = saved.compactionProjection!.links.filter(link => result.projectedNodeIds.includes(link.callTreeNodeId)).map(link => link.file);
   expect([...new Set(linkedFiles)].sort()).toEqual(["src/domain.ts", "src/prompt.ts"]);
-  const reimport = await db.saveProjectedTree(catalog.projectId, input);
+  const reimport = await db.saveProjectedTree('project-test', input);
   expect(reimport.catalog).toEqual(loaded);
 });
 

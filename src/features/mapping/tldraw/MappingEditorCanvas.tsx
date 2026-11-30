@@ -188,7 +188,9 @@ export function MappingEditorCanvas(props: {
     }}>
     <CanvasRuntimeContext.Provider value={canvasRuntime}><ContentContext.Provider value={<>{props.children}<div ref={setPageMount} /></>}>
       <Tldraw colorScheme={theme} licenseKey={import.meta.env.VITE_TLDRAW_LICENSE_KEY} shapeUtils={shapeUtils} tools={mappingTools} components={components} hideUi onMount={setEditor} overrides={{ tools: (_editor, tools) => ({ select: tools.select, hand: tools.hand }), actions: () => ({}) }}
-        options={{ maxShapesPerPage: 10000, createTextOnCanvasDoubleClick: false }} autoFocus={false} />
+        // Trackpad packets can arrive more than 64 ms apart. Keep pending edge geometry
+        // deferred across those gaps until the wheel gesture has settled.
+        options={{ cameraMovingTimeoutMs: 250, maxShapesPerPage: 10000, createTextOnCanvasDoubleClick: false }} autoFocus={false} />
     </ContentContext.Provider></CanvasRuntimeContext.Provider>
     {pageMount && editor && props.enabled && <MappingPageLayer target={pageMount} editor={editor} focus={connectionFocus} />}
     <div className="diagram-canvas__controls" data-diagram-canvas-static-ui>
