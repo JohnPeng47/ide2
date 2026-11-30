@@ -258,7 +258,7 @@ try {
   await expect.poll(async () => (await box.boundingBox()).width / mobileStart.width).toBeGreaterThan(1.8);
   await checkConnectors(page, dest);
   await cdp.detach();
-  await page.goto(entryUrl + '?' + new URLSearchParams({canvas: source.slug, diagram: model.id, line: '99999'}));
+  await page.goto(entryUrl + '?' + new URLSearchParams({canvas: target.slug, diagram: model.id, line: '99999'}));
   await expect(page.getByRole('status')).toHaveText('The linked location is unavailable in this snapshot.');
   await expect(box).toBeInViewport();
   await page.goto(entryUrl + '?canvas=unknown&profile=authoring');
