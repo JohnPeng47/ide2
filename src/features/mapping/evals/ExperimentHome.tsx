@@ -220,6 +220,7 @@ export function ExperimentHome({ experiments, groups, groupId, onGroup, view, on
   return <section className="experiment-home" aria-labelledby="experiment-home-title">
     <header>
       <h2 id="experiment-home-title">Experiment map</h2>
+      <p className="evals-muted"><a href="https://bastionone.net/ide2/experiments/index.html">From a repository tree to a focused canvas</a> follows ten linked experiments and includes their saved diagrams, reports, and one failed projection.</p>
       {!groupId && <><p className="evals-muted">{!slice && `${Object.keys(map.experiments).length} experiments · `}Map snapshot from {new Date(map.inspectedAt).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}{!slice && ' · Current todo / insight comments'}</p>
       <p className="evals-muted">{views[view].description}</p></>}
       <p className="evals-muted"><span className="experiment-phase-legend">Phase links</span> open and highlight a phase in its experiment.</p>

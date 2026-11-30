@@ -4,6 +4,8 @@ Read this file before creating, running, evaluating, or modifying experiments.
 It also contains the shared project instructions formerly kept in `AGENTS.md`;
 those rules continue to apply to other project work.
 
+[From a repository tree to a focused canvas](experiments/README.md) follows ten linked experiments and includes their saved diagrams, reports, and one failed projection.
+
 ## Running experiments
 
 - When creating an experiment, register its ID in the experiment map and add it to a relevant existing Home view or to the main Home overview.
