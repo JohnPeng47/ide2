@@ -43,7 +43,7 @@
 .published-box:empty{pointer-events:none}
 .published-box pre{position:relative;z-index:1;pointer-events:auto}
 .published-box.selected-box{outline:2px solid #6abfc8}
-.node-mark,.edge-end{display:block;position:absolute;pointer-events:none}
+.edge-end{display:block;position:absolute;pointer-events:none}
 .node-mark.current,.matched-row,.edge-end{background:#ffc95441;outline:2px solid #f5c56b}
 .edge-end{z-index:4}
 .connections{z-index:2}

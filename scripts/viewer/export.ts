@@ -10,7 +10,7 @@ import { getArrowLabel, type DiagramAnchor } from '../../domain/core/diagrams/di
 import { contentNodeRect } from '../../domain/core/diagrams/contentNodeGeometry';
 import { diagramContentNodes } from '../../domain/core/diagrams/diagramContentNodes';
 import { analyzeDiagramSyntax } from '../../domain/core/diagrams/diagramSyntaxAnalysis';
-import { diagramTextRanges, textRow, type DiagramTextRow } from '../../domain/core/presentation/diagramText';
+import { diagramTextRanges, displayedTextRanges, textRow, type DiagramTextRow } from '../../domain/core/presentation/diagramText';
 import { flattenGrid, type GridBounds } from '../../domain/core/diagrams/lineGrid';
 import { canvasDisplayNodes } from '../../domain/mapping/workspace/canvasDisplayNode';
 import { arrowPath } from '../../domain/mapping/workspace/connectionLayout';
@@ -53,8 +53,9 @@ if (new Set(entries.map(e => e.slug)).size !== entries.length) throw Error('Dupl
 
 function publicRows(rows: readonly DiagramTextRow[]): PublicRun[][] {
   return rows.map(row => row.runs.map(run => {
-    if (!run.syntax && !run.decoration && !run.jumps?.length) return run.text;
-    return { text: run.text, syntax: run.syntax?.kind, definition: run.syntax?.role === 'definition' ? true as const : undefined,
+    const node = run.owner?.side === 'before' ? undefined : run.owner?.contentNodeId;
+    if (!node && !run.syntax && !run.decoration && !run.jumps?.length) return run.text;
+    return { text: run.text, node, syntax: run.syntax?.kind, definition: run.syntax?.role === 'definition' ? true as const : undefined,
       color: run.decoration?.color, background: run.decoration?.backgroundColor,
       underline: run.decoration?.textDecoration === 'underline' ? true as const : undefined,
       links: run.jumps?.map(({ target }) => ({ slug: aliases.get(target.representationId) ?? null,
@@ -88,8 +89,9 @@ async function snapshot(entry: typeof entries[number], includeEvidence = true): 
       highlights: node?.presentation?.view.highlights, presentation: settings,
       jumps: [...diagram.jumps ?? [], ...(doc.jumps ?? []).filter(j => j.sourceDisplayNodeId === id)] });
     const projected = projectDiagramContent(content, canvas.diagramViews?.[id]);
-    const rows = (!box.collapsed && node?.textRows) || projected.ascii.split('\n').map((line, i) =>
-      textRow(line, ranges.get(projected.sourceLines[i]) ?? [], projected.sourceLines[i]));
+    const rows = (!box.collapsed && node?.textRows) || (projected.visualRows
+      ? projected.visualRows.map(row => textRow(row.text, displayedTextRanges(row, ranges.get(row.line) ?? []), row.line))
+      : projected.ascii.split('\n').map((line, i) => textRow(line, ranges.get(projected.sourceLines[i]) ?? [], projected.sourceLines[i])));
     const labels: Record<string, string> = {};
     const anchors: Record<string, ReturnType<typeof pixels>> = {};
     for (const item of diagramContentNodes(content)) {

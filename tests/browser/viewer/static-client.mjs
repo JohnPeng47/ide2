@@ -126,6 +126,42 @@ try {
       await expect(page.locator('.explorer .result-list button').first()).toBeVisible();
     }
     await page.getByLabel('Canvas stat', {exact:true}).selectOption('source');
+    async function checkStatLabels() {
+      const labels = await page.locator('.node-mark').evaluateAll(marks => marks.map(mark => {
+        const walker = document.createTreeWalker(mark, NodeFilter.SHOW_TEXT);
+        const first = walker.nextNode();
+        if (!first) throw Error('Stat color was drawn independently of its label');
+        let last = first, next;
+        while ((next = walker.nextNode())) last = next;
+        const text = document.createRange();
+        text.setStart(first, 0);
+        text.setEnd(last, last.length);
+        const ink = text.getBoundingClientRect(), shade = mark.getBoundingClientRect();
+        const error = Math.max(...['left','right','top','bottom'].map(side => Math.abs(ink[side]-shade[side])));
+        return { box: mark.closest('[data-box]').dataset.box, node: mark.dataset.viewerNode, label: text.toString(), error };
+      }));
+      const measured = new Set(Object.keys(initial.evidence.source));
+      const actual = new Map();
+      for (const {box, node, label, error} of labels) {
+        const key = JSON.stringify([box,node]);
+        assert.ok(measured.has(key), 'Colored a node without a measurement');
+        assert.ok(error < 1, 'Misaligned stat label: '+label+' ('+error+'px)');
+        actual.set(key, [...actual.get(key) ?? [], label]);
+      }
+      assert.deepEqual(new Set(actual.keys()), measured);
+      for (const [key, parts] of actual) {
+        const [box, node] = JSON.parse(key);
+        assert.equal(parts.join('\n'), initial.boxes.find(b => b.id === box).labels[node]);
+      }
+    }
+    await checkStatLabels();
+    const fontOverride = await page.addStyleTag({content:'.published-box pre {font:16px/21px monospace; letter-spacing:.3px}'});
+    for (const name of ['Zoom in', 'Zoom out', 'Fit']) {
+      await page.getByRole('button', {name, exact:true}).click();
+      await checkStatLabels();
+    }
+    await fontOverride.evaluate(el => el.remove());
+    report.journeys.push('Stats colors align with label text across fonts and zooms');
     await page.locator('.explorer .result-list button').first().click();
     await page.getByRole('button', {name:'Source',exact:true}).click();
     await expect(page.locator('.mapped-line').first()).toBeVisible();

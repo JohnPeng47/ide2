@@ -16,7 +16,7 @@ function sceneBounds(boxes: Bounds[]): Bounds {
   return { x: left, y: top, w: right - left, h: bottom - top };
 }
 
-export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: PublicCanvas, focus?: Bounds, nodeFocus = false, onPick?: (target: Element, point: CanvasPoint) => void) {
+export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: PublicCanvas, focus?: Bounds, nodeFocus = false, onPick?: (target: Element) => void) {
   const scene = sceneBounds(canvas.boxes);
   let size = { width: viewport.clientWidth, height: viewport.clientHeight };
   let camera: CanvasTransform;
@@ -85,8 +85,7 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
   const release = (event: PointerEvent) => {
     if (!contacts.delete(event.pointerId)) return;
     if (tap?.id === event.pointerId && event.type === 'pointerup') {
-      const pos = local(event);
-      onPick?.(tap.target, {x: (pos.x - camera.offset.x) / camera.scale, y: (pos.y - camera.offset.y) / camera.scale});
+      onPick?.(tap.target);
     }
     tap = undefined;
     pinch = undefined;

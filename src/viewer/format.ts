@@ -6,7 +6,7 @@ const bounds = point.extend({ w: z.number().positive(), h: z.number().positive()
 const paint = z.string().regex(/^(#[0-9a-f]{6,8}|var\(--diagram-marker-color, #ebcb8b\))$/i);
 const link = z.strictObject({ slug: slug.nullable(), diagram: z.string().optional(), node: z.string().optional() });
 const run = z.union([z.string(), z.strictObject({
-  text: z.string(), syntax: z.enum(['type', 'function', 'variable', 'keyword', 'string', 'number', 'reference', 'structure']).optional(),
+  text: z.string(), node: z.string().optional(), syntax: z.enum(['type', 'function', 'variable', 'keyword', 'string', 'number', 'reference', 'structure']).optional(),
   definition: z.literal(true).optional(), color: paint.optional(), background: paint.optional(),
   underline: z.literal(true).optional(), links: z.array(link).min(1).optional(),
 })]);

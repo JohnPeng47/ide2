@@ -110,8 +110,8 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     setSource(undefined);
     tab('Connections');
   }
-  const onPick = useRef<(el: Element, p: { x: number; y: number }) => void>(() => {});
-  onPick.current = (el, p) => {
+  const onPick = useRef<(el: Element) => void>(() => {});
+  onPick.current = (el) => {
     const edge = el.closest('[data-edge]')?.getAttribute('data-edge');
     if (edge) {
       openEdge(edge);
@@ -119,22 +119,15 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     }
     const b = canvas.boxes.find((b) => b.id === el.closest('[data-box]')?.getAttribute('data-box'));
     if (!b?.rows.length) return;
-    const hit =
-      !folds.has(b.id) &&
-      Object.entries(b.anchors ?? {})
-        .filter(
-          ([, a]) => p.x >= b.x + a.x && p.y >= b.y + a.y && p.x <= b.x + a.x + a.w && p.y <= b.y + a.y + a.h,
-        )
-        .sort((a, b) => a[1].w * a[1].h - b[1].w * b[1].h)[0];
-    const target = { diagram: b.id, node: hit ? hit[0] : undefined };
+    const target = { diagram: b.id, node: el.closest<HTMLElement>('[data-viewer-node]')?.dataset.viewerNode };
     go(target, {
       read: true,
       connections: !evidence?.ranges.some((r) => r.diagram === b.id && r.node === target.node),
     });
   };
   useLayoutEffect(() => {
-    const instance = attachCamera(viewport.current!, world.current!, canvas, undefined, false, (el, p) =>
-      onPick.current(el, p),
+    const instance = attachCamera(viewport.current!, world.current!, canvas, undefined, false, (el) =>
+      onPick.current(el),
     );
     camera.current = instance;
     if (!canvas.camera) instance.fit();
