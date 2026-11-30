@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium, expect } from '@playwright/test';
@@ -28,7 +28,7 @@ try {
     const body = await readFile(path.join(site, name));
     files.set('/' + name, body);
     report.files[name] = hash(body);
-    if (name.startsWith('data/')) assert.ok(name.endsWith('.' + hash(body) + '.json'));
+    if (name.startsWith('data/')) assert.ok(name.endsWith('.' + hash(body) + path.extname(name)));
   }
   report.artifactSha256 = hash(JSON.stringify(Object.entries(report.files).sort(([left], [right]) => left.localeCompare(right))));
   const catalogPath = /name="canvas-catalog" content="([^"]+)"/.exec(files.get('/index.html').toString())[1];
@@ -71,7 +71,7 @@ try {
     report.originRequests.push([req.method, url.pathname]);
     if (req.method !== 'GET' || !files.has(file)) { res.writeHead(404).end(); return; }
     if (file === redirectSnapshot) { res.writeHead(302, {location:'/api/redirect-control'}).end(); return; }
-    const mime = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json' };
+    const mime = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain' };
     res.setHeader('content-type', mime[path.extname(file)] ?? 'application/octet-stream');
     if (file === corruptSnapshot) res.end('{"version":42}');
     else if (file === '/' + catalogPath && catalogOverride) res.end(JSON.stringify(catalogOverride));
@@ -113,8 +113,34 @@ try {
     };
   });
   await page.goto(entryUrl + '?profile=authoring&api=1');
-  await expect(page.locator('main li a')).toHaveCount(expectedSlugs.length);
-  assert.equal(report.browserRequests.filter(([,p]) => /canvas\.|surface-/.test(p)).length, 0);
+  await expect(page.getByRole('complementary', {name:'Project diagram explorer'})).toBeVisible();
+  await expect(page.locator('.explorer li a')).toHaveCount(expectedSlugs.length);
+  await expect(page.locator('[data-box]').first()).toBeAttached();
+  const entry = catalog.canvases[0], initial = snapshot(entry);
+  if (initial.evidence) {
+    await page.getByRole('button', {name:'Stats',exact:true}).click();
+    await expect(page.getByLabel('Source line treemap')).toBeVisible();
+    await page.getByLabel('Canvas stat', {exact:true}).selectOption('percent');
+    for (const w of initial.evidence.workloads) {
+      await page.getByLabel('Test workload').selectOption(w.id);
+      await expect(page.locator('.explorer .result-list button').first()).toBeVisible();
+    }
+    await page.getByLabel('Canvas stat', {exact:true}).selectOption('source');
+    await page.locator('.explorer .result-list button').first().click();
+    await page.getByRole('button', {name:'Source',exact:true}).click();
+    await expect(page.locator('.mapped-line').first()).toBeVisible();
+    await page.getByRole('button', {name:'Close source'}).click();
+    await page.keyboard.press('Control+f');
+    const term = initial.boxes.flatMap(b=>b.rows).find(row=>row.length).map(r=>typeof r==='string'?r:r.text).join('');
+    await page.getByLabel('Search diagram text').fill(term);
+    await page.locator('.explorer .result-list button').first().click();
+    await expect(page.locator('.matched-row')).toBeAttached();
+    await page.getByRole('button',{name:'Connections',exact:true}).click();
+    await page.locator('.explorer .result-list button').first().click();
+    await page.getByRole('button',{name:/Focus target node/}).click();
+    await expect(page.locator('.selected-box')).toBeAttached();
+    report.journeys.push('stats workloads', 'pinned source', 'search to line', 'connection endpoint');
+  }
   await page.keyboard.press('Control+s');
   await expect(page.getByRole('button', {name:'Save',exact:true})).toHaveCount(0);
   await expect(page.locator('.mapping-poc-shell')).toHaveCount(0);
@@ -221,7 +247,7 @@ try {
   corruptSnapshot = '/' + source.snapshotUrl;
   await page.reload();
   await expect(page.getByText('Canvas unavailable', {exact:true})).toBeVisible();
-  assert.ok(await page.getByRole('link', {name:'Canvas library'}).isVisible());
+  assert.ok(await page.getByRole('link', {name:'Open Canvas Explorer'}).isVisible());
   corruptSnapshot = undefined;
   await page.close();
   assert.ok(report.originRequests.every(([method, file]) => method === 'GET' && files.has(fileAt(file))));
@@ -241,11 +267,11 @@ try {
   assert.ok(violations.some(v => v.endsWith('/api/control')));
   report.controls.push(...violations);
   // Build a real lazy chunk that reaches an authoring module. The production plugin must reject it.
-  const entry = '\0profile-control';
+  const controlEntry = '\0profile-control';
   await assert.rejects(build({configFile:false, logLevel:'silent', plugins:[staticBoundary(process.cwd()), {
-    name: 'profile-control', resolveId(id) { if (id === entry) return entry; },
-    load(id) { if (id === entry) return 'export const load = () => import(' + JSON.stringify(path.resolve('src/shared/http/http.ts')) + ')'; }
-  }], build:{write:false, rollupOptions:{input:entry}}}), /Static client imported an unapproved module: src\/shared\/http\/http.ts/);
+    name: 'profile-control', resolveId(id) { if (id === controlEntry) return controlEntry; },
+    load(id) { if (id === controlEntry) return 'export const load = () => import(' + JSON.stringify(path.resolve('src/shared/http/http.ts')) + ')'; }
+  }], build:{write:false, rollupOptions:{input:controlEntry}}}), /Static client imported an unapproved module: src\/shared\/http\/http.ts/);
   report.controls.push('forbidden lazy import');
   const rawFetchControl = path.resolve('src/viewer/network-control.ts');
   await assert.rejects(build({configFile:false, logLevel:'silent', plugins:[staticBoundary(process.cwd()), {
@@ -256,6 +282,7 @@ try {
   // A published link must resolve before new release files become visible.
   const brokenInput = path.join(root, 'broken');
   await mkdir(path.join(brokenInput, 'control'), {recursive:true});
+  if (snapshot(source).evidence) await cp(path.join(inputDir,'_sources'), path.join(brokenInput,'_sources'), {recursive:true});
   const bad = snapshot(source);
   bad.boxes[0].rows = [[{text:'Broken target', links:[{slug:'absent'}]}]];
   await writeFile(path.join(brokenInput, 'control', 'broken.json'), JSON.stringify(bad));

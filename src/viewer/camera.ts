@@ -16,7 +16,7 @@ function sceneBounds(boxes: Bounds[]): Bounds {
   return { x: left, y: top, w: right - left, h: bottom - top };
 }
 
-export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: PublicCanvas, focus?: Bounds, nodeFocus = false) {
+export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: PublicCanvas, focus?: Bounds, nodeFocus = false, onPick?: (target: Element, point: CanvasPoint) => void) {
   const scene = sceneBounds(canvas.boxes);
   let size = { width: viewport.clientWidth, height: viewport.clientHeight };
   let camera: CanvasTransform;
@@ -50,6 +50,7 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
   };
   const contacts = new Map<number, CanvasPoint>();
   let pinch: CanvasPinch | undefined;
+  let tap: { target: Element; start: CanvasPoint; id: number } | undefined;
   const touchPair = () => {
     const [first, second] = contacts.values();
     return first && second ? canvasPinchGeometry(first, second) : null;
@@ -62,6 +63,7 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
     viewport.setPointerCapture(event.pointerId);
     contacts.set(event.pointerId, local(event));
     const pair = touchPair();
+    tap = !pair && event.button === 0 ? {target: event.target as Element, start: local(event), id: event.pointerId} : undefined;
     if (pair) pinch = beginCanvasPinch(camera, pair);
     viewport.classList.add('dragging');
   }, options);
@@ -69,6 +71,7 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
     const previous = contacts.get(event.pointerId);
     if (!previous) return;
     const next = local(event);
+    if (tap && Math.hypot(next.x - tap.start.x, next.y - tap.start.y) > 4) tap = undefined;
     contacts.set(event.pointerId, next);
     if (contacts.size === 1) pan(next.x - previous.x, next.y - previous.y);
     else {
@@ -81,6 +84,11 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
   }, options);
   const release = (event: PointerEvent) => {
     if (!contacts.delete(event.pointerId)) return;
+    if (tap?.id === event.pointerId && event.type === 'pointerup') {
+      const pos = local(event);
+      onPick?.(tap.target, {x: (pos.x - camera.offset.x) / camera.scale, y: (pos.y - camera.offset.y) / camera.scale});
+    }
+    tap = undefined;
     pinch = undefined;
     viewport.classList.toggle('dragging', contacts.size > 0);
   };
@@ -115,5 +123,5 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
     }
   });
   observer.observe(viewport);
-  return { zoom, fit, dispose() { abort.abort(); observer.disconnect(); } };
+  return { zoom, fit, read: () => camera, restore: apply, frame: (bounds: Bounds, node = false) => frame(bounds, node ? Math.min(1.4, fitScale(bounds)) : fitScale(bounds)), dispose() { abort.abort(); observer.disconnect(); } };
 }

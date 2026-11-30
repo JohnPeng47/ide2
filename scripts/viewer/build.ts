@@ -28,6 +28,11 @@ export async function buildViewer(canvasesDirectory = 'viewer/canvases', outputD
         if (canvases.has(id)) throw Error('Duplicate canvas slug: ' + id);
         const canvas = snapshotSchema.parse(JSON.parse(await readFile(file, 'utf8')));
         if (new Set(canvas.boxes.map(b => b.id)).size !== canvas.boxes.length) throw Error('Duplicate diagram ID');
+        for (const file of canvas.evidence?.files ?? []) {
+          const raw = await readFile(path.join(source, '_sources', file.hash + '.txt'));
+          if (createHash('sha256').update(raw).digest('hex') !== file.hash) throw Error('Source file hash mismatch: ' + file.path);
+          data.set('data/source.' + file.hash + '.txt', raw.toString('utf8'));
+        }
         canvases.set(id, canvas);
         catalog.canvases.push({ group, slug: id, title: canvas.title, snapshotUrl: addData('canvas', canvas) });
       } catch (cause) { throw Error('Invalid publication input: ' + file, { cause }); }

@@ -5,7 +5,8 @@ import { parseArgs } from 'node:util';
 import { checkpointRevisionIds, documentFromHistory, type CanvasHistoryRecord } from '../../domain/core/diagrams/canvasHistory';
 import { loadCanvasCheckpoint } from '../../domain/core/diagrams/canvasCheckpointRecords';
 import { importDiagramRevision } from '../../domain/core/diagrams/diagramRevisionStore';
-import { getArrowLabel } from '../../domain/core/diagrams/diagramConnection';
+import { exportEvidence } from './evidence';
+import { getArrowLabel, type DiagramAnchor } from '../../domain/core/diagrams/diagramConnection';
 import { contentNodeRect } from '../../domain/core/diagrams/contentNodeGeometry';
 import { diagramContentNodes } from '../../domain/core/diagrams/diagramContentNodes';
 import { analyzeDiagramSyntax } from '../../domain/core/diagrams/diagramSyntaxAnalysis';
@@ -27,6 +28,7 @@ const { values } = parseArgs({ options: {
 } });
 const selection = z.strictObject({group: slug, canvases: z.array(z.strictObject({
   documentId: z.string(), checkpointId: z.string(), metadataRecord: z.string().optional(), viewportRecord: z.string().optional(), slug,
+  views: z.array(z.strictObject({id: slug, name: z.string().min(1), checkpointId: z.string(), viewportRecord: z.string().optional()})).optional(),
 })).min(1)}).parse(JSON.parse(await readFile(values.selection!, 'utf8')));
 const store = values.store!;
 const manifest = JSON.parse(await readFile(path.join(store, 'workspace-records.json'), 'utf8'));
@@ -62,7 +64,7 @@ function publicRows(rows: readonly DiagramTextRow[]): PublicRun[][] {
 function pixels({column, row, columns, rows}: GridBounds) {
   return { x: column * gridCell.width, y: row * gridCell.height, w: columns * gridCell.width, h: rows * gridCell.height };
 }
-async function snapshot(entry: typeof entries[number]): Promise<PublicCanvas> {
+async function snapshot(entry: typeof entries[number], includeEvidence = true): Promise<PublicCanvas> {
   const { read, checkpointId } = entry;
   const head = await loadCanvasCheckpoint(checkpointId, key => read('checkpoint/' + key), key => read('item/' + key));
   const revisions = await Promise.all(checkpointRevisionIds(head).map(id => read('revision/' + id)));
@@ -88,17 +90,20 @@ async function snapshot(entry: typeof entries[number]): Promise<PublicCanvas> {
     const projected = projectDiagramContent(content, canvas.diagramViews?.[id]);
     const rows = (!box.collapsed && node?.textRows) || projected.ascii.split('\n').map((line, i) =>
       textRow(line, ranges.get(projected.sourceLines[i]) ?? [], projected.sourceLines[i]));
+    const labels: Record<string, string> = {};
     const anchors: Record<string, ReturnType<typeof pixels>> = {};
     for (const item of diagramContentNodes(content)) {
+      labels[item.id] = item.label;
       const rect = projected.selectionRect(contentNodeRect(item));
       if (rect) anchors[item.id] = pixels({ column: rect.startColumn - 1, row: rect.startLine - 1,
         columns: rect.endColumn - rect.startColumn + 1, rows: rect.endLine - rect.startLine + 1 });
     }
-    return { ...base, anchors, rows: publicRows(rows) };
+    return { ...base, labels, anchors, rows: publicRows(rows) };
   });
   for (const panel of projectSidePanels(doc, resolved, canvas.diagramViews)) {
     boxes.push({ id: panel.panel.id, ...pixels(panel.bounds), rows: [[panel.name], ...publicRows(panel.rows)] });
   }
+  const endpoint = (a: DiagramAnchor) => ({diagram: a.displayNodeId, node: a.kind === 'content-node' && boxes.find(b => b.id === a.displayNodeId)?.anchors?.[a.contentNodeId] ? a.contentNodeId : undefined});
   const edges = display.flatMap(node => {
     if (node.layout !== 'floating' || node.value.kind !== 'arrow') return [];
     const arrow = node.value, edge = doc.edges.find(e => e.id === arrow.edgeId)!;
@@ -106,18 +111,22 @@ async function snapshot(entry: typeof entries[number]): Promise<PublicCanvas> {
     const position = arrow.label?.position ?? label.position ?? (arrow.source && arrow.target && {
       x: (arrow.source.x + arrow.target.x) / 2, y: (arrow.source.y + arrow.target.y) / 2 - 8,
     });
-    return [{ id: edge.id, color: edge.appearance.color, dashed: edge.appearance.lineStyle === 'dashed' || arrow.status === 'proxy',
+    return [{ id: edge.id, from: endpoint(edge.source), to: endpoint(edge.target), color: edge.appearance.color, dashed: edge.appearance.lineStyle === 'dashed' || arrow.status === 'proxy',
       status: arrow.status, path: arrow.path ?? (arrow.source && arrow.target ? arrowPath(arrow.source, arrow.target) : undefined), target: arrow.target && { x: arrow.target.x, y: arrow.target.y, side: arrow.target.side },
       label: label.text && position ? { text: label.text, position } : undefined }];
   });
   const camera = entry.viewportRecord ? await record(entry.viewportRecord) : view?.viewport;
-  return snapshotSchema.parse({ version: 1, title: entry.title, camera: camera && restoreMappingCamera(camera), boxes, edges });
+  return snapshotSchema.parse({ version: 1, title: entry.title, camera: camera && restoreMappingCamera(camera), boxes, edges, evidence: includeEvidence ? await exportEvidence(entry.documentId, doc.scene, values.canvases!) : undefined });
 }
 const output = path.join(values.canvases!, selection.group);
 const files = [];
 for (const entry of entries) {
   console.log('Exporting', entry.title);
-  files.push({ file: entry.slug + '.json', data: JSON.stringify(await snapshot(entry)) + '\n' });
+  const canvas = await snapshot(entry);
+  if (entry.views?.length) canvas.views = await Promise.all(entry.views.map(async view => ({
+    id: view.id, name: view.name, scene: await snapshot({...entry, checkpointId: view.checkpointId, viewportRecord: view.viewportRecord}, false)
+  })));
+  files.push({ file: entry.slug + '.json', data: JSON.stringify(canvas) + '\n' });
 }
 await mkdir(output, { recursive: true });
 for (const {file, data} of files) await writeFile(path.join(output, file), data);

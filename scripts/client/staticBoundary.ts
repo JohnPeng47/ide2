@@ -4,7 +4,7 @@ import { normalizePath, type Plugin } from 'vite';
 
 // The public client deliberately shares rendering primitives, not feature or service barrels.
 const sharedFiles = new Set([
-  'src/shared/diagrams/PanelConnector.tsx', 'src/shared/diagrams/diagramText.css',
+  'src/features/mapping/changes/treemapLayout.ts', 'src/shared/diagrams/PanelConnector.tsx', 'src/shared/diagrams/diagramText.css',
   'src/app/styles/foundations.css', 'src/app/styles/themes.css', 'domain/core/diagrams/diagramCanvas.ts'
 ]);
 

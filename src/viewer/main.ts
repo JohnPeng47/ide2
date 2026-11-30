@@ -2,42 +2,24 @@ import { loadCanvas, loadCatalog } from './assets';
 import './library.css';
 
 const main = document.querySelector<HTMLElement>('#viewer')!;
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  return node;
-}
-function libraryLink() {
-  const link = element('a', 'Canvas library');
-  link.href = location.pathname;
-  return link;
-}
 async function open() {
   const catalog = await loadCatalog(document.querySelector<HTMLMetaElement>('[name=canvas-catalog]')!.content);
-  const query = new URLSearchParams(location.search), slug = query.get('canvas');
-  if (slug === null) {
-    main.className = 'library';
-    main.replaceChildren(element('h1', 'Canvas library'));
-    for (const group of new Set(catalog.canvases.map(c => c.group))) {
-      const list = document.createElement('ul');
-      main.append(element('h2', group), list);
-      for (const item of catalog.canvases.filter(c => c.group === group)) {
-        const li = document.createElement('li'), link = element('a', item.title);
-        link.href = '?canvas=' + encodeURIComponent(item.slug);
-        li.append(link); list.append(li);
-      }
-    }
-    return;
-  }
+  const query = new URLSearchParams(location.search);
+  const slug = query.get('canvas') ?? catalog.canvases[0]?.slug;
   const item = catalog.canvases.find(c => c.slug === slug);
   if (!item) throw Error('Canvas not found');
-  const [canvas, { mountCanvas }] = await Promise.all([loadCanvas(item.snapshotUrl), import('./surface')]);
-  document.title = item.title + ' · Canvas library';
+  const [canvas, {mountCanvas}] = await Promise.all([loadCanvas(item.snapshotUrl), import('./surface')]);
+  document.title = canvas.title + ' · Canvas';
   main.removeAttribute('aria-live');
   main.replaceChildren();
-  mountCanvas(main, canvas, query);
+  mountCanvas(main, canvas, catalog, item.slug);
 }
 open().catch(error => {
+  const heading = document.createElement('h1'), message = document.createElement('p'), back = document.createElement('a');
+  heading.textContent = 'Canvas unavailable';
+  message.textContent = error.message;
+  back.href = location.pathname;
+  back.textContent = 'Open Canvas Explorer';
   main.className = 'library';
-  main.replaceChildren(element('h1', 'Canvas unavailable'), element('p', error.message), libraryLink());
+  main.replaceChildren(heading, message, back);
 });

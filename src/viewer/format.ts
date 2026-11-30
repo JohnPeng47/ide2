@@ -10,15 +10,38 @@ const run = z.union([z.string(), z.strictObject({
   definition: z.literal(true).optional(), color: paint.optional(), background: paint.optional(),
   underline: z.literal(true).optional(), links: z.array(link).min(1).optional(),
 })]);
-export const snapshotSchema = z.strictObject({
+export const fileHash = z.string().regex(/^[a-f0-9]{64}$/);
+export const endpoint = z.strictObject({diagram: z.string(), node: z.string().optional()});
+export type Endpoint = z.infer<typeof endpoint>;
+const line = z.number().int().positive();
+const metricValues = z.record(z.string(), z.number().nonnegative());
+export type StatTree = { label: string; value: number; target?: Endpoint; file?: string; children: StatTree[] };
+const tree: z.ZodType<StatTree> = z.lazy(() => z.strictObject({
+  label: z.string(), value: z.number().nonnegative(), target: endpoint.optional(), file: z.string().optional(), children: z.array(tree),
+}));
+const statTrees = z.strictObject({ diagrams: tree, files: tree });
+const evidence = z.strictObject({
+  commit: z.string().regex(/^[0-9a-f]{40,64}$/),
+  files: z.array(z.strictObject({path: z.string(), hash: fileHash, lines: line})),
+  ranges: z.array(z.strictObject({ diagram: z.string(), node: z.string(), file: z.string(), start: line, end: line })),
+  source: metricValues,
+  workloads: z.array(z.strictObject({name: z.string(), id: slug, covered: metricValues, percent: metricValues, self: metricValues, inclusive: metricValues})),
+  treemaps: z.strictObject({mapped: statTrees, files: statTrees}),
+});
+export type PublicEvidence = z.infer<typeof evidence>;
+const sceneSchema = z.strictObject({
   version: z.literal(1), title: z.string().min(1),
   camera: z.strictObject({ x: z.number(), y: z.number(), z: z.number().positive() }).optional(),
   boxes: z.array(bounds.extend({ id: z.string(), rows: z.array(z.array(run)),
-    anchors: z.record(z.string(), bounds).optional() })).min(1),
+    labels: z.record(z.string(), z.string()).optional(), anchors: z.record(z.string(), bounds).optional() })).min(1),
   edges: z.array(z.strictObject({ id: z.string(), color: paint, dashed: z.boolean(),
     status: z.enum(['resolved', 'proxy', 'stale', 'pending', 'blocked']),
-    path: z.string().optional(), target: point.extend({ side: z.enum(['left', 'right', 'top', 'bottom']) }).optional(),
+    from: endpoint.optional(), to: endpoint.optional(), path: z.string().optional(), target: point.extend({ side: z.enum(['left', 'right', 'top', 'bottom']) }).optional(),
     label: z.strictObject({ text: z.string(), position: point }).optional() })),
+});
+export const snapshotSchema = sceneSchema.extend({
+  evidence: evidence.optional(),
+  views: z.array(z.strictObject({id: slug, name: z.string(), scene: sceneSchema})).optional(),
 });
 export type PublicCanvas = z.infer<typeof snapshotSchema>;
 export type PublicRun = z.infer<typeof run>;
