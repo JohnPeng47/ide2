@@ -4,6 +4,7 @@ import { PanelConnector } from '../shared/diagrams/PanelConnector';
 import type { Catalog, Endpoint, PublicCanvas } from './format';
 import { BoxContent } from './BoxContent';
 import { attachCamera } from './camera';
+import { connectionNavigation, connectionStep, type ConnectionNavigation } from './connectionNavigation';
 import type { CanvasTransform } from '../../domain/core/diagrams/diagramCanvas';
 import { boxTitle, destinationLabel, focusBounds, type Focus } from './navigation';
 import { DiagramSearch } from './Search';
@@ -42,6 +43,10 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
   });
   const [workload, setWorkload] = useState(evidence?.workloads[0]?.id ?? '');
   const [edgeId, setEdgeId] = useState<string>();
+  const [traversal, setTraversal] = useState<ConnectionNavigation>();
+  const cursor = traversal?.stops[traversal.index]?.target;
+  const origin = traversal && 'diagram' in traversal.scope ? traversal.scope : undefined;
+  const highlighted = cursor ?? origin;
   const diagram = query.get('diagram'),
     node = query.get('node') ?? undefined;
   const box = canvas.boxes.find((b) => b.id === diagram);
@@ -82,6 +87,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     setUrl(to);
   }
   function go(target: Focus, options: { read?: boolean; connections?: boolean } = {}) {
+    setTraversal(undefined);
     setFolds((old) => {
       if (!old.has(target.diagram)) return old;
       const next = new Set(old);
@@ -106,28 +112,70 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     if (matchMedia('(max-width:700px)').matches && !options.connections) setShown(false);
   }
   function openEdge(id: string) {
+    setTraversal(undefined);
     setEdgeId(id);
     setSource(undefined);
     tab('Connections');
   }
-  const onPick = useRef<(el: Element) => void>(() => {});
-  onPick.current = (el) => {
+  function centerEndpoint(target: Endpoint) {
+    const b = canvas.boxes.find(b => b.id === target.diagram);
+    if (!b) return;
+    if (target.node && folds.has(b.id)) {
+      const next = new Set(folds);
+      next.delete(b.id);
+      setFolds(next);
+    }
+    camera.current?.centerOn(focusBounds(b, target.node));
+    viewport.current?.focus({preventScroll: true});
+  }
+  function startTraversal(scope: { edge: string } | Endpoint) {
+    const next = connectionNavigation(canvas, scope);
+    if (!next) return false;
+    setEdgeId(undefined);
+    setSource(undefined);
+    setTraversal(next);
+    viewport.current?.focus({preventScroll: true});
+    return true;
+  }
+  function step(forward: boolean) {
+    if (!traversal) return;
+    const index = connectionStep(traversal, forward);
+    setTraversal({...traversal, index});
+    centerEndpoint(traversal.stops[index].target);
+  }
+  function enterEndpoint() {
+    if (!highlighted) return;
+    const next = connectionNavigation(canvas, {diagram: highlighted.diagram});
+    if (next && highlighted.node) {
+      const edge = traversal?.stops[traversal.index]?.edge;
+      const matches = (s: ConnectionNavigation['stops'][number]) =>
+        s.target.diagram === highlighted.diagram && s.target.node === highlighted.node;
+      next.index = next.stops.findIndex(s => s.edge === edge && matches(s));
+      if (next.index < 0) next.index = next.stops.findIndex(matches);
+    }
+    setTraversal(next);
+    centerEndpoint(highlighted);
+  }
+  const onPick = useRef<(el: Element, double: boolean) => void>(() => {});
+  onPick.current = (el, double) => {
     const edge = el.closest('[data-edge]')?.getAttribute('data-edge');
     if (edge) {
-      openEdge(edge);
+      if (double && traversal && 'edge' in traversal.scope && traversal.scope.edge === edge) setTraversal(undefined);
+      else if (!double || !startTraversal({edge})) openEdge(edge);
       return;
     }
     const b = canvas.boxes.find((b) => b.id === el.closest('[data-box]')?.getAttribute('data-box'));
-    if (!b?.rows.length) return;
+    if (!b?.rows.length) { setTraversal(undefined); return; }
     const target = { diagram: b.id, node: el.closest<HTMLElement>('[data-viewer-node]')?.dataset.viewerNode };
+    if (double && startTraversal(target)) return;
     go(target, {
       read: true,
       connections: !evidence?.ranges.some((r) => r.diagram === b.id && r.node === target.node),
     });
   };
   useLayoutEffect(() => {
-    const instance = attachCamera(viewport.current!, world.current!, canvas, undefined, false, (el) =>
-      onPick.current(el),
+    const instance = attachCamera(viewport.current!, world.current!, canvas, undefined, false, (el, double) =>
+      onPick.current(el, double),
     );
     camera.current = instance;
     if (!canvas.camera) instance.fit();
@@ -148,6 +196,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
       const departing = camera.current?.read();
       if (departing) visitedCameras.current.set(activeEntry.current, departing);
       activeEntry.current = history.state?.canvasEntry ?? 'initial';
+      setTraversal(undefined);
       setUrl(location.search);
       setSource(undefined);
       setEdgeId(undefined);
@@ -155,6 +204,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     const keys = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
         e.preventDefault();
+        setTraversal(undefined);
         setGlobal(e.shiftKey);
         searchInput.current?.focus();
         searchInput.current?.select();
@@ -166,6 +216,10 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
         setShown(false);
       }
     };
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Element && !event.target.closest('.surface,[aria-label="Canvas controls"]')) setTraversal(undefined);
+    };
+    window.addEventListener('pointerdown', outside, true);
     const mobile = matchMedia('(max-width:700px)');
     const resize = () => setShown(!mobile.matches);
     mobile.addEventListener('change', resize);
@@ -173,11 +227,14 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
     window.addEventListener('keydown', keys);
     return () => {
       mobile.removeEventListener('change', resize);
+      window.removeEventListener('pointerdown', outside, true);
       window.removeEventListener('popstate', back);
       window.removeEventListener('keydown', keys);
     };
   }, []);
   const currentEdge = canvas.edges.find((e) => e.id === edgeId);
+  const focusedEdge = traversal && 'edge' in traversal.scope ? traversal.scope.edge : edgeId;
+  const endpointEdge = canvas.edges.find(e => e.id === focusedEdge);
   const incident = canvas.edges.filter((e) =>
     [e.from, e.to].some((t) => t?.diagram === diagram && (!node || t.node === node)),
   );
@@ -316,6 +373,7 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
                       if (e.target.value) q.set('view', e.target.value);
                       setSource(undefined);
                       setEdgeId(undefined);
+                      setTraversal(undefined);
                       setFolds(new Set());
                       visit(q);
                     }}
@@ -423,6 +481,17 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
           tabIndex={0}
           role="region"
           aria-label="Canvas"
+          onKeyDownCapture={event => {
+            if (!traversal || event.nativeEvent.isComposing ||
+              event.ctrlKey || event.metaKey || event.altKey) return;
+            if (event.target !== viewport.current && !(event.key === 'Escape' && (event.target as Element).closest('.connection-keys'))) return;
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') step(event.key === 'ArrowRight');
+            else if (event.key === 'Enter' && !event.shiftKey && highlighted) enterEndpoint();
+            else if (event.key === 'Escape') { setTraversal(undefined); viewport.current?.focus(); }
+            else return;
+            event.preventDefault();
+            event.stopPropagation();
+          }}
           onClick={(e) => {
             const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="?"]');
             if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -439,15 +508,23 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
                 (e) =>
                   e.path &&
                   e.target && (
-                    <g key={e.id} color={edgeId === e.id ? '#ffe28c' : e.color} data-edge={e.id}>
+                    <g key={e.id} color={(edgeId === e.id || traversal?.edges.has(e.id)) ? '#ffe28c' : e.color} data-edge={e.id}>
                       <title>{e.label?.text || e.id}</title>
                       <PanelConnector
                         path={e.path}
                         target={e.target}
-                        selected={edgeId === e.id}
+                        selected={edgeId === e.id || !!traversal?.edges.has(e.id)}
                         dashed={e.dashed}
                       />
-                      <path className="edge-hit" d={e.path} />
+                      <path className="edge-hit" d={e.path} tabIndex={e.from && e.to ? 0 : undefined}
+                        role={e.from && e.to ? 'button' : undefined}
+                        aria-label={'Focus connection ' + (e.label?.text || e.id)}
+                        onKeyDown={event => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            startTraversal({edge: e.id});
+                          }
+                        }} />
                       {e.label && (
                         <text {...e.label.position} textAnchor="middle" fill="currentColor">
                           {e.label.text}
@@ -464,18 +541,27 @@ function Workspace({ published, catalog, slug }: { published: PublicCanvas; cata
                 colors={colors}
                 max={max}
                 collapsed={folds.has(b.id)}
-                selected={b.id === diagram ? (node ?? '') : undefined}
+                selected={traversal ? (b.id === highlighted?.diagram ? highlighted.node ?? '' : undefined) : b.id === diagram ? (node ?? '') : undefined}
                 line={b.id === diagram ? line : undefined}
               />
             ))}
-            {currentEdge &&
-              [currentEdge.from, currentEdge.to].map((t, i) => {
+            {endpointEdge &&
+              [endpointEdge.from, endpointEdge.to].map((t, i) => {
                 const b = canvas.boxes.find((b) => b.id === t?.diagram);
                 if (!b || !t) return null;
                 const r = focusBounds(b, t.node);
                 return <i key={i} className="edge-end" style={{ left: r.x, top: r.y, width: r.w, height: r.h }} />;
               })}
           </div>
+          {traversal && (
+            <div className="connection-keys" role="group" aria-label="Connection navigation">
+              <span role="status">{highlighted ? destinationLabel(canvas.boxes, highlighted) : 'Connection selected'}</span>
+              <button onClick={() => step(false)}>{'edge' in traversal.scope ? '← Source' : '← Previous'}</button>
+              <button onClick={() => step(true)}>{'edge' in traversal.scope ? 'Target →' : 'Next →'}</button>
+              {highlighted && <button onClick={enterEndpoint}>Enter diagram ↵</button>}
+              <button onClick={() => { setTraversal(undefined); viewport.current?.focus(); }}>Exit (Esc)</button>
+            </div>
+          )}
         </div>
         {source && evidence && (
           <SourcePane

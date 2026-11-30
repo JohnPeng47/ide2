@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium, expect } from '@playwright/test';
 import { build } from 'vite';
+import { checkConnectionNavigation } from './connection-navigation.mjs';
 import { staticBoundary } from '../../../scripts/client/staticBoundary.ts';
 import { buildViewer } from '../../../scripts/viewer/build.ts';
 
@@ -118,6 +119,7 @@ try {
   await expect(page.locator('[data-box]').first()).toBeAttached();
   const entry = catalog.canvases[0], initial = snapshot(entry);
   if (initial.evidence) {
+    report.journeys.push(...await checkConnectionNavigation(page, entryUrl + '?canvas=' + entry.slug, initial));
     await page.getByRole('button', {name:'Stats',exact:true}).click();
     await expect(page.getByLabel('Source line treemap')).toBeVisible();
     await page.getByLabel('Canvas stat', {exact:true}).selectOption('percent');

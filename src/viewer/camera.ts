@@ -16,7 +16,7 @@ function sceneBounds(boxes: Bounds[]): Bounds {
   return { x: left, y: top, w: right - left, h: bottom - top };
 }
 
-export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: PublicCanvas, focus?: Bounds, nodeFocus = false, onPick?: (target: Element) => void) {
+export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: PublicCanvas, focus?: Bounds, nodeFocus = false, onPick?: (target: Element, double: boolean) => void) {
   const scene = sceneBounds(canvas.boxes);
   let size = { width: viewport.clientWidth, height: viewport.clientHeight };
   let camera: CanvasTransform;
@@ -51,27 +51,32 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
   const contacts = new Map<number, CanvasPoint>();
   let pinch: CanvasPinch | undefined;
   let tap: { target: Element; start: CanvasPoint; id: number } | undefined;
+  // The first click can reframe the scene or open source. Resolve the pair before doing either.
+  let pending: { target: Element; at: CanvasPoint; pointerType: string; timer: number } | undefined;
+  const cancelPick = () => { window.clearTimeout(pending?.timer); pending = undefined; };
+  const pickTarget = (el: Element) => el.closest('[data-edge],[data-viewer-node],[data-box]') ?? el;
   const touchPair = () => {
     const [first, second] = contacts.values();
     return first && second ? canvasPinchGeometry(first, second) : null;
   };
   viewport.addEventListener('pointerdown', event => {
+    if (pending && (event.button !== 0 || pickTarget(event.target as Element) !== pending.target)) cancelPick();
     if (event.button !== 0 && event.button !== 1 || contacts.size >= 2) return;
-    if (event.button === 0 && (event.target as Element).closest('a,summary')) return;
+    if (event.button === 0 && (event.target as Element).closest('a,summary,.connection-keys')) return;
     event.preventDefault();
     viewport.focus({ preventScroll: true });
     viewport.setPointerCapture(event.pointerId);
     contacts.set(event.pointerId, local(event));
     const pair = touchPair();
     tap = !pair && event.button === 0 ? {target: event.target as Element, start: local(event), id: event.pointerId} : undefined;
-    if (pair) pinch = beginCanvasPinch(camera, pair);
+    if (pair) { cancelPick(); pinch = beginCanvasPinch(camera, pair); }
     viewport.classList.add('dragging');
   }, options);
   viewport.addEventListener('pointermove', event => {
     const previous = contacts.get(event.pointerId);
     if (!previous) return;
     const next = local(event);
-    if (tap && Math.hypot(next.x - tap.start.x, next.y - tap.start.y) > 4) tap = undefined;
+    if (tap && Math.hypot(next.x - tap.start.x, next.y - tap.start.y) > 4) { tap = undefined; cancelPick(); }
     contacts.set(event.pointerId, next);
     if (contacts.size === 1) pan(next.x - previous.x, next.y - previous.y);
     else {
@@ -85,7 +90,20 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
   const release = (event: PointerEvent) => {
     if (!contacts.delete(event.pointerId)) return;
     if (tap?.id === event.pointerId && event.type === 'pointerup') {
-      onPick?.(tap.target);
+      const target = pickTarget(tap.target);
+      if (!target.matches('[data-edge],[data-viewer-node],[data-box]')) {
+        cancelPick();
+        onPick?.(target, false);
+      } else if (pending?.target === target && pending.pointerType === event.pointerType && Math.hypot(pending.at.x - tap.start.x, pending.at.y - tap.start.y) <= (event.pointerType === 'touch' ? 12 : 5)) {
+        cancelPick();
+        onPick?.(target, true);
+      } else {
+        cancelPick();
+        pending = { target, at: tap.start, pointerType: event.pointerType, timer: window.setTimeout(() => {
+          pending = undefined;
+          onPick?.(target, false);
+        }, 400) };
+      }
     }
     tap = undefined;
     pinch = undefined;
@@ -94,12 +112,19 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
   viewport.addEventListener('pointerup', release, options);
   viewport.addEventListener('pointercancel', release, options);
   viewport.addEventListener('lostpointercapture', release, options);
+  window.addEventListener('pointerdown', event => {
+    if (!viewport.contains(event.target as Node)) cancelPick();
+  }, {...options, capture: true});
+  window.addEventListener('blur', cancelPick, options);
+  window.addEventListener('popstate', cancelPick, options);
   viewport.addEventListener('wheel', event => {
+    cancelPick();
     event.preventDefault();
     const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? size.height : 1;
     if (event.ctrlKey || event.metaKey) zoom(Math.exp(-event.deltaY * unit * .002), local(event));
     else pan(-event.deltaX * unit, -event.deltaY * unit);
   }, { ...options, passive: false });
+  window.addEventListener('keydown', cancelPick, {...options, capture: true});
   viewport.addEventListener('keydown', event => {
     if (event.target !== viewport || event.ctrlKey || event.metaKey || event.altKey) return;
     switch (event.key) {
@@ -122,5 +147,5 @@ export function attachCamera(viewport: HTMLElement, world: HTMLElement, canvas: 
     }
   });
   observer.observe(viewport);
-  return { zoom, fit, read: () => camera, restore: apply, frame: (bounds: Bounds, node = false) => frame(bounds, node ? Math.min(1.4, fitScale(bounds)) : fitScale(bounds)), dispose() { abort.abort(); observer.disconnect(); } };
+  return { zoom, fit, centerOn: (bounds: Bounds) => frame(bounds, camera.scale), read: () => camera, restore: apply, frame: (bounds: Bounds, node = false) => frame(bounds, node ? Math.min(1.4, fitScale(bounds)) : fitScale(bounds)), dispose() { cancelPick(); abort.abort(); observer.disconnect(); } };
 }

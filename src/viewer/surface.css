@@ -72,3 +72,6 @@
   .explorer,.source-reader{position:absolute;z-index:5;left:0;top:0;bottom:0;width:min(82vw,310px);box-shadow:3px 0 12px #0005}
   .source-reader{left:auto;right:0;width:min(94vw,490px);z-index:6}
 }
+.connection-keys{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 16px);width:max-content;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding:5px;border:1px solid #52606a;border-radius:4px;background:#191f25;color:#dce4e9;font-size:13px}
+.connection-keys span{max-width:min(24ch,100%);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+.connection-keys button{cursor:pointer;background:#222c33;color:inherit;border:1px solid #485762;border-radius:3px;padding:3px 6px}
